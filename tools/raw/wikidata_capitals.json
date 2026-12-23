@@ -1,0 +1,4042 @@
+{
+  "head" : {
+    "vars" : [ "iso", "capLabel", "coord" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "iso" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-77.036666666 38.895)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Washington, D.C."
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.383333333 52.516666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Berlin"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.383333333 52.516666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Berlin"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.1275 51.507222222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "London"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.352222222 48.856666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paris"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-51.733333333 64.175)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nuuk"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.351666666 50.846666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brussels"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(69.279722222 41.311111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tashkent"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.8 1.3)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(21.431666666 41.996111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Skopje"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.506111111 46.051388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ljubljana"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(23.321726 42.697886)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sofia"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.738888888 59.913333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oslo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(37.6175 55.750555555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moscow"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.883333333 52.366666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amsterdam"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.407526 39.90403)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beijing"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(44.7925 41.7225)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tbilisi"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.421388888 50.0875)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prague"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.35 36.14)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gibraltar"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(15.977222222 45.813055555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zagreb"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JP"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(139.691666666 35.689444444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tokyo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(71.433333333 51.133333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Astana"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-82.358888888 23.136666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Havana"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(24.9375 60.170833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Helsinki"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.260277777 53.349722222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dublin"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-21.935 64.1475)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Reykjavík"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "EE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(24.745 59.437222222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tallinn"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LV"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(24.106944444 56.9475)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Riga"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(17.1093063 48.1516988)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bratislava"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.040833333 47.498333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Budapest"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(6.13 49.611388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.522222222 47.140555555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vaduz"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(12.44845 43.932011111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Marino"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(1.522222222 42.507222222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andorra la Vella"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(30.523611111 50.45)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kyiv"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-75.695 45.424722222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ottawa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(27.561837 53.902246)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Minsk"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.703333333 40.416944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Madrid"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-47.882777777 -15.793888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brasília"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-70.65 -33.4375)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santiago"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-88.7675 17.25)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belmopan"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(3.058611111 36.776388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Algiers"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ID"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.826944444 -6.175277777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jakarta"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.1969 5.55602)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Accra"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(33.365 35.1725)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nicosia"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(28.188055555 -25.746388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pretoria"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(18.423888888 -33.925277777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cape Town"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(49.835183333 40.366655555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Baku"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(166.45 -22.266666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nouméa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(18.413055555 43.856388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sarajevo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(26.097777777 44.413361111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bucharest"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.818055555 41.328333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tirana"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(28.835277777 47.022777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chișinău"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ME"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.262777777 42.441388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Podgorica"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.5125 35.897777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Valletta"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "XK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(21.166666666 42.666666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pristina"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SX"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-63.043333333 18.024166666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Philipsburg"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(167.966666666 -29.05)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingston"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-169.921 -19.056)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alofi"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.717916666 -15.925138888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jamestown"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CX"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.678055555 -10.421666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Flying Fish Cove"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-64.783055555 32.295)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hamilton"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(144.75 13.483333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hagåtña"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-62.215838888 16.706416666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Plymouth"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-63.051666666 18.220833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Valley"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-62.210555555 16.792777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brades"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-62.849166666 17.898611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gustavia"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.141388888 21.460277777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cockburn Town"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BB"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-59.616666666 13.0975)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bridgetown"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.31 52.08)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Hague"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(26.216666666 -29.1)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bloemfontein"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-66.116666666 18.465277777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Juan"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(55.448055555 -20.878888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Denis"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-170.700555555 -14.279444444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pago Pago"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(145.75 15.183333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saipan"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-64.95 18.35)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Charlotte Amalie"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.404444444 52.518611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "East Berlin"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MQ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.066666666 14.6)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fort-de-France"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-149.568888888 -17.539722222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Papeete"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-70.035833333 12.518611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oranjestad"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "YT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(45.231666666 -12.781388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mamoudzou"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-68.935 12.108)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Willemstad"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-68.935 12.108)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Willemstad"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.201666666 31.896944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ramallah"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GP"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.732777777 15.996944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Basse-Terre"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-159.771 -21.207)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Avarua"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.55194 49.46)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Peter Port"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-64.616666666 18.433333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Road Town"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-56.177777777 46.777777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Pierre"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-63.084722222 18.066666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Marigot"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.23388 31.78336)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "East Jerusalem"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-12.31 -37.067277777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Edinburgh of the Seven Seas"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-14.411666666 -7.928611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Georgetown"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(70.216666666 -49.35)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port-aux-Français"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.53941667 22.19327778)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Municipality of Macau"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MP"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(145.7545 15.21233)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saipan"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ID"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.708833333 -0.972972222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nusantara"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(32.52654 15.60308)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khartoum"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(45.341944444 2.039166666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mogadishu"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.841388888 34.021111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rabat"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.1875 32.8875)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tripoli"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ET"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(38.7525 9.035833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Addis Ababa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.1175 13.515)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Niamey"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-15.9785 18.08581)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nouakchott"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-17.432 14.672555555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dakar"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-16.5775 13.453055555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Banjul"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-13.712222222 9.509166666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Conakry"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-15.583333333 11.86)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bissau"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-10.804722222 6.310555555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monrovia"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CV"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-23.509155555 14.917719444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Praia"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.274166666 6.816111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yamoussoukro"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-13.235555555 8.487222222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Freetown"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.491388888 9.055555555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Abuja"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.518055555 3.857777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yaoundé"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.440277777 0.407777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Libreville"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(30.115 -1.9525)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kigali"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(36.817222222 -1.286388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nairobi"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(33.768055555 -13.986388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lilongwe"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(32.573333333 -25.968888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maputo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(32.581111111 0.313611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kampala"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.133333333 -26.316666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mbabane"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(27.48 -29.31)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maseru"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(47.525 -18.91)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antananarivo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(57.498888888 -20.161944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Louis"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ST"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(6.728333333 0.3375)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(17.083611111 -22.57)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Windhoek"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(55.454444444 -4.623611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Victoria"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.206411 -26.44648)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lobamba"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.383333333 52.516666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Berlin"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.42 43.731111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monaco"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(12.453 41.904)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican City"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.234156 31.776679)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jerusalem"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(90.394444444 23.728888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dhaka"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.977222222 14.595833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manila"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-99.13589 19.353773)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mexico City"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(54.396944444 24.451111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Abu Dhabi"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.84117 21.0245)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.516666666 13.75)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bangkok"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.5625 25.0375)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taipei"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.5825 4.853888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Juba"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.18 36.800833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunis"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DJ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(43.148055555 11.595)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Djibouti"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ER"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(38.916666666 15.333333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Asmara"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ML"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-7.992222222 12.645833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bamako"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-1.5275 12.368611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ouagadougou"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(1.215833333 6.13)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lomé"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BJ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.616666666 6.483333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Porto-Novo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(18.562833333 4.37325)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bangui"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(15.311944444 -4.321944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kinshasa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(15.271111111 -4.269444444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brazzaville"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(33.365 35.1725)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nicosia"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.746 -6.1835)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dodoma"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(28.283333333 -15.416666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lusaka"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.23 -8.815)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luanda"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(43.253611111 -11.703611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moroni"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(25.908611111 -24.656944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gaborone"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.052222222 -17.829166666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Harare"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(69.165833333 34.532777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kabul"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(126.99 37.56)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seoul"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(89.63367 27.47135)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thimphu"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.916666666 4.916666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bandar Seri Begawan"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-57.849556 -51.693861)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stanley"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.4775 54.15)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Douglas"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(58.383333333 37.95)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ashgabat"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BJ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.416666666 6.366666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cotonou"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(29.925 -3.428333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gitega"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.69 2.93)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Putrajaya"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GQ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.822222222 1.591666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ciudad de la Paz"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-86.273725 12.154680555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Managua"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.44743 46.94798)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bern"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "EG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.235833333 30.044444444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cairo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(25.28 54.687222222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vilnius"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(12.482777777 41.893055555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rome"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(21.011111111 52.23)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Warsaw"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-9.139016 38.708042)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lisbon"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(77.208888888 28.613888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Delhi"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.234156 31.776679)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jerusalem"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-56.191311111 -34.905916666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montevideo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(73.036944444 33.698888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Islamabad"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-58.381944444 -34.599722222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Buenos Aires"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-68.133333333 -16.495833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "La Paz"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(23.728055555 37.984166666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Athens"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(23.728055555 37.984166666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Athens"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IQ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(44.366111111 33.315277777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Baghdad"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-66.914444444 10.506111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Caracas"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-90.513333333 14.641666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guatemala City"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(16.3725 48.208333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vienna"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(12.568888888 55.676111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Copenhagen"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(18.068611111 59.329444444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stockholm"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.921027777 11.569583333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Phnom Penh"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.695277777 3.147777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kuala Lumpur"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(44.514444444 40.181388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yerevan"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-77.338611111 25.078055555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nassau"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "YE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(44.2 15.35)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sanaa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-74.08175 4.60971)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bogotá"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-77.0375 -12.06)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lima"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "EC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-78.5125 -0.22)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quito"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-65.26 -19.0475)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sucre"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-57.634444444 -25.28)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Asunción"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-55.166666666 5.866666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paramaribo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NP"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(85.32 27.71)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kathmandu"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-84.079613888 9.932738888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San José"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SV"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-89.191155555 13.697597222)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Salvador"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(149.126944444 -35.293055555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Canberra"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-87.204705555 14.105783333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tegucigalpa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-79.534722222 8.971111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Panama City"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(51.389722222 35.688888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tehran"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(32.83869 39.93576)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ankara"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(15.05 12.11)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "N'Djamena"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(46.715 24.638333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Riyadh"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "YU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(20.456944444 44.817777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgrade"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(20.456944444 44.817777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgrade"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(36.292 33.513)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Damascus"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(36.291944444 33.513055555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Damascus"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.926084 31.930983)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amman"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.933333333 31.95)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amman"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LB"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.513055555 33.886944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beirut"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "OM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(58.592222222 23.613888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Muscat"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "QA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(51.529444444 25.286111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Doha"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(50.583333333 26.216666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manama"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.578333333 -8.553611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dili"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LA"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.63 17.98)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vientiane"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MV"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(73.508333333 4.175)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malé"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(74.566666666 42.866666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bishkek"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TJ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(68.786388888 38.573055555)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dushanbe"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.77135 62.00981)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tórshavn"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-58.150833333 6.805833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Georgetown"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MH"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(171.3802 7.0918)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Majuro"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KP"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.7475 39.016666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pyongyang"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.905515 47.921357)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ulaanbaatar"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NZ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(174.777222222 -41.288888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wellington"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "WF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-176.1737 -13.2827)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mata-Utu"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(166.920867 -0.5477)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yaren District"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IL"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.78 32.08)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tel Aviv"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TV"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(179.117361111 -8.504777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Funafuti"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-72.340277777 18.546944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port-au-Prince"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-76.793055555 17.971388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingston"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-69.936111111 18.4625)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santo Domingo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(47.98 29.375)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kuwait City"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(79.860555555 6.926666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Colombo"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "WS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-171.833333333 -13.833333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apia"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.844722222 17.121111111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St. John's"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.383333333 15.3)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Roseau"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PG"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(147.149444444 -9.478888888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Moresby"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(96.115 19.7475)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Naypyidaw"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VU"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(168.316667 -17.73333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Vila"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FJ"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(178.44 -18.126666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suva"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-175.201808 -21.1343401)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nukuʻalofa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TT"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.516666666 10.666666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port of Spain"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SB"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(159.95 -9.433333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honiara"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-62.734166666 17.298333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Basseterre"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.22742 13.15527)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingstown"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GD"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.753055555 12.0525)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St. George's"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-60.989444444 14.010833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Castries"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LK"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(79.916388888 6.9)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sri Jayawardenepura Kotte"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FM"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(158.185 6.917777777)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palikir"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GF"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-52.335 4.938611111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cayenne"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-130.1 -25.066666666)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Adamstown"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AX"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.94444444 60.09861111)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mariehamn"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CC"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(96.828333333 -12.186944444)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "West Island"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KI"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(172.966666666 1.333333333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Tarawa"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "YE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(45.033333333 12.8)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aden"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.11 49.185833333)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Helier"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KY"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-81.381666666 19.296388888)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "George Town"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IO"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(72.411111111 -7.313333333)"
+      },
+      "capLabel" : {
+        "type" : "literal",
+        "value" : "Q184851"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-36.508028 -54.281472)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grytviken"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-36.494181949 -54.283291411)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "King Edward Point"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-36.48714 -54.282264)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "King Edward Point"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PW"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(134.624167 7.500556)"
+      },
+      "capLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ngerulmud"
+      }
+    } ]
+  }
+}

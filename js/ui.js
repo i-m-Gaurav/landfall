@@ -1,0 +1,503 @@
+/* Landfall interface: wires the page to the game and the globe. */
+(function (LF) {
+  'use strict';
+  var Game = LF.game, Globe = LF.globe;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = LF.esc;
+  var options = [], active = -1;
+  var lastOutcome = null;
+  var clock = null, resetArmed = false, keepOpenUntil = 0;
+
+  function start(carried) {
+    LF.load().then(function () {
+      Game.boot(carried);
+      Globe.init($('globe'), { onHover: onHover, onView: onView });
+      $('loading').hidden = true;
+      buildRegions();
+      bind();
+      applyPalette();
+      renderAll();
+      frame(0);
+      if (window.claude && claude.hot && claude.hot.snapshot) claude.hot.snapshot(function () { return Game.snapshot(); });
+      if (!LF.store.get('seenHelp', false)) { LF.store.set('seenHelp', true); openDialog('dlg-help'); }
+    }).catch(function (err) {
+      $('loading').textContent = 'The map could not be loaded. Reload the page to try again.';
+      if (window.console) console.error(err);
+    });
+  }
+
+  /* ---------- static parts ---------- */
+  function buildRegions() {
+    $('regions').innerHTML = LF.REGIONS.map(function (r) {
+      return '<button type="button" data-region="' + esc(r.id) + '" id="region-' + r.id.toLowerCase().replace(/\s+/g, '-') + '">' +
+        esc(r.name) + ' <small>' + LF.pools[r.id].length + '</small></button>';
+    }).join('') + '<span class="regions-note">Pick more than one continent to play them together</span>';
+  }
+
+  function applyPalette() {
+    var safe = Game.settings.safe, pal = LF.PALETTES[safe ? 'safe' : 'warm'];
+    if (pal.found) document.documentElement.style.setProperty('--found', pal.found);
+    else document.documentElement.style.removeProperty('--found');
+    var css = LF.rampCSS(safe ? 'safe' : 'warm');
+    Array.prototype.forEach.call(document.querySelectorAll('.ramp'), function (el) { el.style.background = css; });
+    Globe.refreshColors();
+  }
+
+  /* ---------- rendering ---------- */
+  function noun(plural) {
+    var cap = Game.settings.type === 'capital';
+    return plural ? (cap ? 'capitals' : 'countries') : (cap ? 'capital' : 'country');
+  }
+  function regionName() {
+    var r = Game.settings.region;
+    return r === 'world' ? 'the world' : LF.regionName(r);
+  }
+  function dist(km) { return LF.fmtDist(km, Game.settings.miles); }
+
+  function renderAll() {
+    var set = Game.settings, s = Game.session;
+    press('[data-type]', 'type', set.type);
+    press('[data-cadence]', 'cadence', set.cadence);
+    var parts = LF.regionParts(set.region);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-region]'), function (b) {
+      var on = b.dataset.region === 'world' ? !parts.length : parts.indexOf(b.dataset.region) >= 0;
+      b.setAttribute('aria-pressed', String(on));
+    });
+    press('[data-sort]', 'sort', set.sort);
+
+    // eyebrow
+    var bits = [];
+    if (set.cadence === 'daily') {
+      bits.push('Daily');
+      bits.push(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+    } else {
+      var dp = Game.deckProgress(set.type, set.region);
+      bits.push('Unlimited');
+      bits.push(dp.seen + ' of ' + dp.total + ' this round');
+      if (s.review) bits.push('one you missed');
+    }
+    $('eyebrow').textContent = bits.join(' · ');
+
+    $('headline').textContent = s.done === 'won' ? 'Landfall. You found it.'
+      : s.done ? 'Here is the answer.'
+      : 'Find the mystery ' + noun() + (set.region === 'world' ? '' : ' in ' + regionName());
+
+    $('guess').placeholder = set.type === 'capital' ? 'Type a capital city' : 'Type a country';
+    $('guess').disabled = !!s.done;
+    $('guess-go').disabled = !!s.done;
+    $('guess-form').hidden = !!s.done;
+    $('hints').hidden = !!s.done;
+
+    renderStatus();
+    renderHints();
+    renderResult();
+    renderGuesses();
+    renderGlobe();
+    $('legend-far').textContent = dist(Game.far);
+  }
+
+  function press(sel, key, value) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset[key] === value));
+    });
+  }
+
+  function renderStatus() {
+    var s = Game.session, set = Game.settings, el = $('status');
+    if (s.done) { el.textContent = ''; return; }
+    if (!s.guesses.length) {
+      el.textContent = 'One of ' + Game.pool().length + ' ' + noun(true) + ' in ' + regionName() + '. ' +
+        (set.type === 'capital' ? 'Distance is measured city to city.' : 'Distance is measured edge to edge, so neighbours are 0 away.');
+      return;
+    }
+    var g = s.guesses[s.guesses.length - 1], o = lastOutcome && lastOutcome.id === g.id ? lastOutcome : null;
+    var html = '<b>' + esc(LF.label(s.type, g.id)) + '</b> ';
+    html += g.d === 0 && s.type === 'country' ? 'touches the answer' : 'is ' + dist(g.d) + ' away';
+    html += '.';
+    if (o && o.trend === 'warmer') html += ' Warmer.';
+    if (o && o.trend === 'colder') html += ' Colder.';
+    if (o && o.closest && s.guesses.length > 1) html += ' Your closest yet.';
+    el.innerHTML = html;
+  }
+
+  function renderHints() {
+    var s = Game.session;
+    $('hint-buttons').innerHTML = Game.hintKinds().map(function (k) {
+      return '<button type="button" data-hint="' + k + '"' + (s.hints.indexOf(k) >= 0 ? ' disabled' : '') + '>' + Game.HINT_NAMES[k] + '</button>';
+    }).join('');
+    $('hint-list').innerHTML = s.hints.map(function (k) { return '<li>' + esc(Game.hintText(k)) + '</li>'; }).join('');
+  }
+
+  function renderResult() {
+    var s = Game.session, set = Game.settings, el = $('result');
+    stopClock();
+    if (!s.done) { el.hidden = true; el.innerHTML = ''; return; }
+    var c = LF.byId[s.target], n = s.guesses.length, m = Game.modeStats();
+    var kicker = s.done === 'won' ? 'Found in ' + n + (n === 1 ? ' guess' : ' guesses') : 'Shown after ' + n + (n === 1 ? ' guess' : ' guesses');
+    if (s.hints.length) kicker += ' · ' + s.hints.length + (s.hints.length === 1 ? ' hint' : ' hints');
+    var borders = (c.neighbors || []).map(function (id) { return LF.byId[id] ? LF.byId[id].name : null; }).filter(Boolean).sort();
+    var facts = '';
+    facts += set.type === 'capital' ? row('Country', c.name) : row('Capital', c.capital.name);
+    facts += row('Continent', c.continent);
+    facts += row('Borders', borders.length ? borders.join(', ') : 'No land borders');
+    var line = '';
+    if (s.done === 'won') {
+      if (s.record) line = 'A new best for this mode.';
+      else if (m.won > 1) line = 'Your average here is ' + (m.sum / m.won).toFixed(1) + ' guesses. Your best is ' + m.best + '.';
+      if (set.cadence === 'daily' && Game.liveStreak(m) > 1) line += (line ? ' ' : '') + 'Daily streak: ' + Game.liveStreak(m) + ' days.';
+    } else {
+      line = 'Have a look at where it sits and what it touches. It will come round again.';
+    }
+    var actions = '';
+    if (set.cadence === 'unlimited') {
+      actions += '<button type="button" class="btn" id="next-game">Next ' + noun() + '</button>';
+    } else {
+      actions += '<button type="button" class="btn" id="go-unlimited">Keep playing in Unlimited</button>';
+    }
+    actions += '<button type="button" class="btn ghost" id="copy-result">Copy result</button>';
+    if (set.cadence === 'daily' && s.date !== LF.dateKey()) actions += '<button type="button" class="btn ghost" id="new-daily">Play today\'s puzzle</button>';
+    else if (set.cadence === 'daily') actions += '<span class="next-in" id="next-in"></span>';
+    el.innerHTML = '<p class="kicker">' + esc(kicker) + '</p><h2>' + esc(LF.label(s.type, c.id)) + '</h2>' +
+      '<dl class="facts">' + facts + '</dl>' + (line ? '<p class="line">' + esc(line) + '</p>' : '') +
+      '<div class="actions">' + actions + '</div>';
+    el.hidden = false;
+    if (set.cadence === 'daily') startClock();
+  }
+  function row(k, v) { return '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; }
+
+  function renderGuesses() {
+    var s = Game.session, set = Game.settings, list = s.guesses.map(function (g, i) { return { id: g.id, d: g.d, n: i + 1 }; });
+    var latest = list.length ? list[list.length - 1].id : null;
+    if (set.sort === 'near') list.sort(function (a, b) { return a.d - b.d || a.n - b.n; });
+    else list.reverse();
+    $('guesses-head').hidden = !list.length;
+    $('guess-count').textContent = list.length ? '(' + list.length + ')' : '';
+    $('guesses').innerHTML = list.map(function (g) {
+      var hit = g.id === s.target, c = LF.byId[g.id];
+      var sub = s.type === 'capital' ? '<small>' + esc(c.name) + '</small>' : '';
+      var tag = !hit && g.d === 0 && s.type === 'country' ? '<span class="tag">borders</span>' : '';
+      return '<li class="' + (hit ? 'hit ' : '') + (g.id === latest && !s.done ? 'latest' : '') + '">' +
+        '<span class="n">' + g.n + '</span>' +
+        '<span class="sw" style="background:' + (hit ? 'var(--found, var(--accent))' : Game.color(g.d)) + '"></span>' +
+        '<button type="button" class="nm" data-fly="' + g.id + '">' + esc(LF.label(s.type, g.id)) + tag + sub + '</button>' +
+        '<span class="km">' + (hit ? 'found' : dist(g.d)) + '</span></li>';
+    }).join('');
+    $('empty').textContent = list.length || s.done ? '' : 'No guesses yet. Start anywhere: your first guess tells you how far off you are.';
+  }
+
+  function renderGlobe() {
+    var s = Game.session, set = Game.settings, fills = {}, names = {}, pool = null;
+    s.guesses.forEach(function (g) { fills[g.id] = Game.color(g.d); names[g.id] = LF.label(s.type, g.id); });
+    if (s.done) names[s.target] = LF.label(s.type, s.target);
+    if (set.region !== 'world') { pool = {}; Game.pool().forEach(function (id) { pool[id] = true; }); }
+    Globe.set({ type: s.type, pool: pool, region: set.region, fills: fills, found: s.done ? s.target : null, labels: set.labels, names: names });
+  }
+
+  // Point the globe at the region, or at the answer once the game is over.
+  function frame(ms) {
+    var s = Game.session, view = LF.regionView(Game.settings.region);
+    if (s.done) Globe.flyTo(LF.point(s.type, s.target), Math.max(view[2], Math.min(Globe.zoomFor(s.target), 5)), ms);
+    else Globe.flyTo([view[0], view[1]], view[2], ms);
+  }
+
+  /* ---------- guessing ---------- */
+  function submit(id) {
+    var s = Game.session, out = Game.guess(id);
+    closeSuggest();
+    if (out.error === 'repeat') { note(esc(LF.label(s.type, id)) + ' is already on your list.'); return; }
+    if (out.error === 'outside') { note(esc(LF.label(s.type, id)) + ' is not in ' + esc(regionName()) + '.'); return; }
+    if (out.error) return;
+    lastOutcome = out;
+    $('guess').value = ''; note('');
+    renderAll();
+    var c = LF.byId[id];
+    if (out.hit) {
+      Globe.flyTo(LF.point(s.type, id), Math.min(Globe.zoomFor(id), 5), 900);
+      Globe.pulse();
+      var btn = $('next-game') || $('copy-result');
+      if (btn) btn.focus({ preventScroll: true });
+    } else if (Game.settings.spin) {
+      var z = c.tiny && s.type === 'country' && Globe.getZoom() < 3.5 ? 3.5 : null;
+      Globe.flyTo(LF.point(s.type, id), z, 700);
+    }
+  }
+
+  function note(html) { $('form-note').innerHTML = html; }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    var s = Game.session, text = $('guess').value.trim();
+    if (s.done) return;
+    if (active >= 0 && options[active]) { choose(options[active].id); return; }
+    if (!text) { note('Type a ' + noun() + ' first.'); return; }
+    var found = LF.search(s.type, Game.pool(), text, 8);
+    if (found.length && (found[0].rank < 1 || found.length === 1)) { submit(found[0].id); return; }
+    if (found.length) { note('Pick one from the list.'); showSuggest(found); keepOpenUntil = Date.now() + 400; $('guess').focus({ preventScroll: true }); return; }
+    explainMiss(text);
+  }
+  function choose(id) {
+    if (Game.hasGuessed(id)) { note(esc(LF.label(Game.session.type, id)) + ' is already on your list.'); return; }
+    submit(id);
+  }
+
+  function explainMiss(text) {
+    var s = Game.session, other = s.type === 'capital' ? 'country' : 'capital';
+    var near = LF.nearestSpelling(s.type, Game.pool(), text);
+    if (near) {
+      note('No match. Did you mean <button type="button" data-mean="' + near + '">' + esc(LF.label(s.type, near)) + '</button>?');
+      return;
+    }
+    var elsewhere = LF.exactIn(s.type, text);
+    if (elsewhere && s.region !== 'world') { note(esc(LF.label(s.type, elsewhere)) + ' is not in ' + esc(regionName()) + '. Only places in ' + esc(regionName()) + ' count in this mode.'); return; }
+    var wrongKind = LF.exactIn(other, text);
+    if (wrongKind) {
+      note(s.type === 'capital' ? 'That is a country. This mode wants its capital city.' : 'That is a capital city. This mode wants the country.');
+      return;
+    }
+    note('No ' + noun() + ' by that name. Check the spelling.');
+  }
+
+  /* ---------- suggestions ---------- */
+  function onInput() {
+    var text = $('guess').value;
+    note('');
+    if (!text.trim()) { closeSuggest(); return; }
+    showSuggest(LF.search(Game.session.type, Game.pool(), text, 8));
+  }
+  function showSuggest(list) {
+    var s = Game.session, box = $('suggest');
+    options = list; active = -1;
+    if (!list.length) { closeSuggest(); return; }
+    box.innerHTML = list.map(function (o, i) {
+      var used = Game.hasGuessed(o.id);
+      var sub = used ? 'guessed' : s.type === 'capital' ? LF.byId[o.id].name : '';
+      return '<li role="option" id="opt-' + i + '" data-i="' + i + '" aria-selected="false"' + (used ? ' aria-disabled="true"' : '') + '>' +
+        '<span>' + esc(o.label) + '</span>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</li>';
+    }).join('');
+    box.hidden = false;
+    $('guess').setAttribute('aria-expanded', 'true');
+  }
+  function closeSuggest() {
+    options = []; active = -1;
+    $('suggest').hidden = true; $('suggest').innerHTML = '';
+    $('guess').setAttribute('aria-expanded', 'false');
+    $('guess').removeAttribute('aria-activedescendant');
+  }
+  function setActive(i) {
+    if (!options.length) return;
+    active = (i + options.length) % options.length;
+    Array.prototype.forEach.call($('suggest').children, function (li, j) {
+      li.setAttribute('aria-selected', String(j === active));
+      if (j === active) li.scrollIntoView({ block: 'nearest' });
+    });
+    $('guess').setAttribute('aria-activedescendant', 'opt-' + active);
+  }
+  function onKey(e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (!options.length) onInput(); else setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active < 0 ? options.length - 1 : active - 1); }
+    else if (e.key === 'Escape') { closeSuggest(); }
+  }
+
+  /* ---------- globe callbacks ---------- */
+  var tipFor = null;
+  function onHover(id, x, y) {
+    var s = Game.session, tip = $('tip');
+    var show = id && (s.done || Game.hasGuessed(id));
+    if (!show) { tip.hidden = true; tipFor = null; return; }
+    if (x == null) return;
+    if (tipFor !== id) {
+      var g = s.guesses.filter(function (q) { return q.id === id; })[0];
+      var text = LF.label(s.type, id);
+      if (s.type === 'capital') text += ', ' + LF.byId[id].name;
+      if (id !== s.target && g) text += ' · ' + dist(g.d);
+      tip.textContent = text; tipFor = id;
+    }
+    tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.hidden = false;
+  }
+  function onView(lon, lat, zoom) {
+    var la = Math.abs(lat).toFixed(0) + '°' + (lat >= 0 ? 'N' : 'S'), lo = Math.abs(lon).toFixed(0) + '°' + (lon >= 0 ? 'E' : 'W');
+    $('readout').textContent = la + ' ' + lo + '  ×' + zoom.toFixed(1);
+  }
+
+  /* ---------- daily clock ---------- */
+  function startClock() {
+    function tick() {
+      var el = $('next-in');
+      // past midnight: keep the result on screen and offer the new puzzle
+      if (el && Game.session.date !== LF.dateKey()) { renderResult(); return; }
+      if (!el) return;
+      var now = new Date(), end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      var sec = Math.max(0, Math.floor((end - now) / 1000));
+      var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), ss = sec % 60;
+      el.textContent = 'Next daily in ' + h + ':' + String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+    }
+    tick(); clock = setInterval(tick, 1000);
+  }
+  function stopClock() { if (clock) { clearInterval(clock); clock = null; } }
+
+  /* ---------- modes ---------- */
+  function switchMode(patch) {
+    var set = Game.settings;
+    for (var k in patch) set[k] = patch[k];
+    Game.saveSettings();
+    lastOutcome = null;
+    $('guess').value = ''; note(''); closeSuggest();
+    Game.open();
+    renderAll();
+    frame(700);
+  }
+
+  /* ---------- progress dialog ---------- */
+  function renderStats() {
+    var set = Game.settings, m = Game.modeStats(), html = '';
+    var title = (set.cadence === 'daily' ? 'Daily' : 'Unlimited') + ' · ' + (set.type === 'capital' ? 'Capitals' : 'Countries') + ' · ' + LF.regionName(set.region);
+    html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' +
+      tile(m.played, 'played') + tile(m.won, 'found') +
+      tile(m.won ? (m.sum / m.won).toFixed(1) : '–', 'average guesses') +
+      (set.cadence === 'daily' ? tile(Game.liveStreak(m), 'day streak') : tile(m.best || '–', 'best')) + '</div>';
+    if (set.cadence === 'unlimited') {
+      var dp = Game.deckProgress(set.type, set.region);
+      html += '<p>Round ' + dp.round + ' of the shuffled deck: ' + dp.seen + ' of ' + dp.total + ' dealt. Nothing repeats until all ' + dp.total + ' have come up.</p>';
+    }
+    html += '<h3>' + (set.type === 'capital' ? 'Capitals' : 'Countries') + ' you have found</h3><div class="bars">';
+    LF.REGIONS.forEach(function (r) {
+      var total = LF.pools[r.id].length, got = Game.foundCount(set.type, r.id);
+      html += '<div class="bar"><span>' + esc(r.name) + '</span><span class="track"><span class="fill" style="width:' + (100 * got / total).toFixed(1) + '%"></span></span><span class="num">' + got + '/' + total + '</span></div>';
+    });
+    html += '</div>';
+    var hard = Game.hardest(set.type, 10);
+    html += '<h3>Ones to practise</h3>';
+    if (hard.length) {
+      html += '<ul class="weak">' + hard.map(function (h) {
+        var info = h.misses ? 'missed ' + h.misses + '×' : h.avg.toFixed(0) + ' guesses';
+        return '<li>' + esc(LF.label(set.type, h.id)) + '<small>' + info + '</small></li>';
+      }).join('') + '</ul>';
+    } else {
+      html += '<p>Nothing yet. Places you miss or take many guesses on will be listed here.</p>';
+    }
+    $('stats-body').innerHTML = html;
+  }
+  function tile(v, label) { return '<div class="stat"><b>' + v + '</b><span>' + label + '</span></div>'; }
+
+  /* ---------- dialogs and settings ---------- */
+  function openDialog(id) {
+    var d = $(id);
+    if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
+  }
+  var TOGGLES = { 'set-miles': 'miles', 'set-labels': 'labels', 'set-spin': 'spin', 'set-safe': 'safe', 'set-review': 'review' };
+  function syncSettings() {
+    for (var id in TOGGLES) $(id).checked = !!Game.settings[TOGGLES[id]];
+    resetArmed = false; $('reset-all').textContent = 'Erase my progress'; $('reset-note').textContent = '';
+  }
+
+  function bind() {
+    $('guess-form').addEventListener('submit', onSubmit);
+    $('guess').addEventListener('input', onInput);
+    $('guess').addEventListener('keydown', onKey);
+    $('guess').addEventListener('blur', function () {
+      setTimeout(function () { if (Date.now() > keepOpenUntil && document.activeElement !== $('guess')) closeSuggest(); }, 150);
+    });
+    // mousedown keeps the focus in the box; the choice is made on click, so a
+    // finger scrolling the list does not guess by accident
+    $('suggest').addEventListener('mousedown', function (e) { e.preventDefault(); });
+    $('suggest').addEventListener('click', function (e) {
+      var li = e.target.closest('li'); if (!li) return;
+      var o = options[+li.dataset.i]; if (o) choose(o.id);
+    });
+    $('form-note').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mean]'); if (b) choose(b.dataset.mean);
+    });
+
+    document.querySelector('.switches').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.type && b.dataset.type !== Game.settings.type) switchMode({ type: b.dataset.type });
+      if (b.dataset.cadence && b.dataset.cadence !== Game.settings.cadence) switchMode({ cadence: b.dataset.cadence });
+    });
+    $('regions').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      // World stands alone; continents switch on and off, so several can be played together
+      var id = b.dataset.region, parts = LF.regionParts(Game.settings.region), at = parts.indexOf(id);
+      if (id === 'world') parts = [];
+      else if (at >= 0) parts.splice(at, 1);
+      else parts.push(id);
+      var next = LF.useRegion(LF.regionKey(parts));
+      if (next && next !== Game.settings.region) switchMode({ region: next });
+    });
+
+    $('hint-buttons').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hint]'); if (!b) return;
+      Game.useHint(b.dataset.hint); renderHints();
+      if (e.detail === 0) $('guess').focus({ preventScroll: true });   // keyboard users keep their place
+    });
+    $('give-up').addEventListener('click', function () {
+      Game.reveal(); renderAll(); frame(900); Globe.pulse();
+      var nb = $('next-game') || $('go-unlimited'); if (nb) nb.focus({ preventScroll: true });
+    });
+    $('result').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'next-game') { Game.next(); lastOutcome = null; renderAll(); frame(700); $('guess').focus({ preventScroll: true }); }
+      if (b.id === 'go-unlimited') switchMode({ cadence: 'unlimited' });
+      if (b.id === 'new-daily') switchMode({});
+      if (b.id === 'copy-result') {
+        var text = Game.shareText();
+        var done = function (ok) { b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function () { b.textContent = 'Copy result'; }, 1600); };
+        try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
+      }
+    });
+    $('guesses').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fly]'); if (!b) return;
+      var id = b.dataset.fly, c = LF.byId[id];
+      Globe.flyTo(LF.point(Game.session.type, id), c.tiny && Globe.getZoom() < 3.5 ? 3.5 : null, 600);
+    });
+    document.querySelector('.guesses-head').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sort]'); if (!b) return;
+      Game.settings.sort = b.dataset.sort; Game.saveSettings(); press('[data-sort]', 'sort', b.dataset.sort); renderGuesses();
+    });
+
+    $('zoom-in').addEventListener('click', function () { Globe.zoomBy(1.5); });
+    $('zoom-out').addEventListener('click', function () { Globe.zoomBy(1 / 1.5); });
+    $('zoom-home').addEventListener('click', function () { frame(600); });
+
+    $('open-help').addEventListener('click', function () { openDialog('dlg-help'); });
+    $('open-stats').addEventListener('click', function () { renderStats(); openDialog('dlg-stats'); });
+    $('open-settings').addEventListener('click', function () { syncSettings(); openDialog('dlg-settings'); });
+    Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) {
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    });
+    Object.keys(TOGGLES).forEach(function (id) {
+      $(id).addEventListener('change', function () {
+        Game.settings[TOGGLES[id]] = $(id).checked; Game.saveSettings();
+        if (id === 'set-safe') applyPalette();
+        renderAll();
+      });
+    });
+    $('reset-all').addEventListener('click', function () {
+      if (!resetArmed) { resetArmed = true; $('reset-all').textContent = 'Press again to erase everything'; return; }
+      LF.store.clear(); LF.store.set('seenHelp', true);
+      Game.saveSettings(); Game.open(); lastOutcome = null;
+      resetArmed = false; $('reset-all').textContent = 'Erase my progress'; $('reset-note').textContent = 'Progress erased.';
+      renderAll(); frame(0);
+    });
+
+    // a new day starts a new daily puzzle, even if the tab was left open
+    document.addEventListener('visibilitychange', function () {
+      var gs = Game.session;
+      if (document.hidden || gs.cadence !== 'daily' || gs.date === LF.dateKey()) return;
+      if (gs.done) renderResult();                       // shows the "Play today's puzzle" button
+      else if (!gs.guesses.length) switchMode({});       // untouched: move straight to today's
+    });
+    setInterval(function () {
+      var gs = Game.session;
+      if (gs.cadence === 'daily' && !gs.done && !gs.guesses.length && gs.date !== LF.dateKey()) switchMode({});
+    }, 30000);
+    document.addEventListener('visibilitychange', function () {
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== $('guess') && !document.querySelector('dialog[open]')) { e.preventDefault(); $('guess').focus(); }
+    });
+  }
+
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(function (data) { start(data || {}); });
+  else start((hot && hot.data) || {});
+})(window.LF);

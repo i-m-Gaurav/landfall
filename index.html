@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landfall</title>
+<meta name="claude:search" content="Landfall is a geography guessing game played on a spinning globe. You type countries or capital cities and each guess is shaded from pale yellow (far) to deep red (near) until you find the mystery place. It has a daily puzzle, unlimited random rounds with no repeats, and practice by continent for learning the map. Also known as a hot and cold map quiz or country guessing game.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23cfe0e7' stroke='%2313232c' stroke-width='2'/%3E%3Ccircle cx='21' cy='11' r='4.5' fill='%23e2382d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#guess">Skip to the guess box</a>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+      <ellipse cx="16" cy="16" rx="5.5" ry="13" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M3 16h26" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="21.5" cy="10.5" r="3.6" class="mark-dot"/>
+    </svg>
+    <span class="wordmark">Landfall</span>
+  </div>
+
+  <div class="switches">
+    <div class="seg" role="group" aria-label="What to find">
+      <button type="button" id="type-country" data-type="country" aria-pressed="true">Countries</button>
+      <button type="button" id="type-capital" data-type="capital" aria-pressed="false">Capitals</button>
+    </div>
+    <div class="seg" role="group" aria-label="How to play">
+      <button type="button" id="cad-daily" data-cadence="daily" aria-pressed="true">Daily</button>
+      <button type="button" id="cad-unlimited" data-cadence="unlimited" aria-pressed="false">Unlimited</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button type="button" class="tool" id="open-stats">Progress</button>
+    <button type="button" class="tool" id="open-help">How to play</button>
+    <button type="button" class="tool" id="open-settings">Settings</button>
+  </div>
+</header>
+
+<nav class="regions" id="regions" aria-label="Regions. Pick one or more continents."></nav>
+
+<main class="stage">
+  <section class="globe-wrap" aria-label="Globe">
+    <canvas id="globe" tabindex="0" aria-label="Globe. Drag to spin, scroll or pinch to zoom, arrow keys to turn, plus and minus to zoom."></canvas>
+    <div class="tip" id="tip" hidden></div>
+    <div class="globe-ui">
+      <div class="zoom">
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="zoom-home" aria-label="Reset the view">&#8962;</button>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span id="legend-far">far</span>
+        <span class="ramp" id="legend-ramp"></span>
+        <span>0</span>
+        <span class="found-key">found</span>
+      </div>
+      <div class="readout" id="readout" aria-hidden="true"></div>
+    </div>
+    <div class="loading" id="loading">Drawing the map…</div>
+  </section>
+
+  <aside class="panel">
+    <div class="brief">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="headline">Find the mystery country</h1>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <form class="guess-form" id="guess-form" autocomplete="off">
+      <label for="guess" id="guess-label">Your guess</label>
+      <div class="combo">
+        <input id="guess" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" autocapitalize="words" spellcheck="false" placeholder="Type a country">
+        <button type="submit" id="guess-go">Guess</button>
+        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+      </div>
+      <p class="form-note" id="form-note" aria-live="polite"></p>
+    </form>
+
+    <div class="hints" id="hints">
+      <span class="hints-label">Stuck?</span>
+      <div class="hint-buttons" id="hint-buttons"></div>
+      <button type="button" class="link" id="give-up">Show the answer</button>
+    </div>
+    <ul class="hint-list" id="hint-list"></ul>
+
+    <section class="result" id="result" hidden></section>
+
+    <div class="guesses-head" id="guesses-head" hidden>
+      <h2>Guesses <span id="guess-count"></span></h2>
+      <div class="seg small" role="group" aria-label="Order of guesses">
+        <button type="button" id="sort-near" data-sort="near" aria-pressed="true">Nearest first</button>
+        <button type="button" id="sort-time" data-sort="time" aria-pressed="false">In order</button>
+      </div>
+    </div>
+    <ol class="guesses" id="guesses"></ol>
+    <p class="empty" id="empty"></p>
+  </aside>
+</main>
+
+<dialog id="dlg-help" aria-labelledby="help-title">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h2 id="help-title">How to play</h2>
+  <ol class="steps">
+    <li>A country is hidden somewhere on the globe. Type any country to make a guess.</li>
+    <li>Your guess is filled with a colour that shows how close it is. Pale yellow is far away, deep red is very near, and a country that touches the answer is the darkest red.</li>
+    <li>Each guess shows how far away it is, but not in which direction. Keep guessing until you make landfall.</li>
+  </ol>
+  <div class="help-ramp" aria-hidden="true"><span>far</span><span class="ramp"></span><span>touching</span></div>
+  <h3>Ways to play</h3>
+  <dl class="defs">
+    <dt>Daily</dt><dd>One puzzle a day, the same for everyone. It changes at midnight your time.</dd>
+    <dt>Unlimited</dt><dd>Play as many as you like. Places come in a shuffled order, so you never see one twice until you have had them all.</dd>
+    <dt>Regions</dt><dd>Pick a continent to practise only that part of the map. Pick more than one, such as Africa and Asia, to play them together. Press a chosen continent again to drop it. Only places in the continents you picked can be guessed.</dd>
+    <dt>Capitals</dt><dd>The hidden place is a capital city. Guess capitals by name. Distance is measured city to city.</dd>
+  </dl>
+  <h3>How distance is measured</h3>
+  <p>For countries, distance runs from the nearest edge of your guess to the nearest edge of the answer, so neighbours are 0&nbsp;km apart. Far-off overseas territories do not count as part of a country.</p>
+</dialog>
+
+<dialog id="dlg-stats" aria-labelledby="stats-title">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h2 id="stats-title">Progress</h2>
+  <div id="stats-body"></div>
+</dialog>
+
+<dialog id="dlg-settings" aria-labelledby="settings-title">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h2 id="settings-title">Settings</h2>
+  <div class="settings">
+    <label class="opt"><input type="checkbox" id="set-miles"> <span><b>Miles</b><small>Show distances in miles instead of kilometres.</small></span></label>
+    <label class="opt"><input type="checkbox" id="set-labels"> <span><b>Name guessed places on the globe</b><small>Write the name next to each place you have guessed.</small></span></label>
+    <label class="opt"><input type="checkbox" id="set-spin"> <span><b>Turn to each guess</b><small>Spin the globe to show every guess you make.</small></span></label>
+    <label class="opt"><input type="checkbox" id="set-safe"> <span><b>Colour-blind-friendly colours</b><small>Use a yellow to purple scale that stays readable with colour vision differences.</small></span></label>
+    <label class="opt"><input type="checkbox" id="set-review"> <span><b>Bring back places I missed</b><small>In Unlimited, a place you could not find returns a few rounds later for another try.</small></span></label>
+  </div>
+  <button type="button" class="danger" id="reset-all">Erase my progress</button>
+  <p class="form-note" id="reset-note"></p>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
