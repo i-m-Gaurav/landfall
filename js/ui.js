@@ -119,7 +119,7 @@
     if (o && o.closest && s.guesses.length > 1) html += ' Your closest yet.';
     // one line on how to say the country just guessed
     var say = s.type === 'country' && LF.say && LF.say[g.id];
-    if (say) html += '<span class="say">Say it: <b>' + esc(say) + '</b></span>';
+    if (say) html += '<span class="say">Say it: <b>' + esc(say) + '</b>' + speaker(g.id) + '</span>';
     el.innerHTML = html;
   }
 
@@ -140,7 +140,7 @@
     if (s.hints.length) kicker += ' · ' + s.hints.length + (s.hints.length === 1 ? ' hint' : ' hints');
     var borders = (c.neighbors || []).map(function (id) { return LF.byId[id] ? LF.byId[id].name : null; }).filter(Boolean).sort();
     var facts = '';
-    if (set.type === 'country' && LF.say && LF.say[c.id]) facts += row('Say it', LF.say[c.id]);
+    if (set.type === 'country' && LF.say && LF.say[c.id]) facts += '<dt>Say it</dt><dd>' + esc(LF.say[c.id]) + speaker(c.id) + '</dd>';
     facts += set.type === 'capital' ? row('Country', c.name) : row('Capital', c.capital.name);
     facts += row('Continent', c.continent);
     facts += row('Borders', borders.length ? borders.join(', ') : 'No land borders');
@@ -168,6 +168,29 @@
     if (set.cadence === 'daily') startClock();
   }
   function row(k, v) { return '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; }
+
+  /* ---------- saying a name out loud ---------- */
+  var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
+  // names a speech voice would otherwise read wrongly
+  var SPOKEN = { CD: 'D R Congo' };
+  function speaker(id) {
+    if (!synth) return '';
+    return ' <button type="button" class="speak" data-speak="' + esc(id) + '" aria-label="Hear ' + esc(LF.byId[id].name) + ' said out loud" title="Hear it">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3.5L11 18.5v-13L6.5 9.5z" fill="currentColor"/>' +
+      '<path d="M14.5 8.5a5 5 0 0 1 0 7M17 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
+  }
+  function speak(id) {
+    var c = LF.byId[id];
+    if (!synth || !c) return;
+    var u = new SpeechSynthesisUtterance(SPOKEN[id] || c.name);
+    u.lang = 'en-GB'; u.rate = 0.85;
+    synth.cancel();
+    synth.speak(u);
+  }
+  function onSpeak(e) {
+    var b = e.target.closest('[data-speak]');
+    if (b) speak(b.dataset.speak);
+  }
 
   function renderGuesses() {
     var s = Game.session, set = Game.settings, list = s.guesses.map(function (g, i) { return { id: g.id, d: g.d, n: i + 1 }; });
@@ -437,7 +460,9 @@
       Game.reveal(); renderAll(); frame(900); Globe.pulse();
       var nb = $('next-game') || $('go-unlimited'); if (nb) nb.focus({ preventScroll: true });
     });
+    $('status').addEventListener('click', onSpeak);
     $('result').addEventListener('click', function (e) {
+      onSpeak(e);
       var b = e.target.closest('button'); if (!b) return;
       if (b.id === 'next-game') { Game.next(); lastOutcome = null; renderAll(); frame(700); $('guess').focus({ preventScroll: true }); }
       if (b.id === 'go-unlimited') switchMode({ cadence: 'unlimited' });
