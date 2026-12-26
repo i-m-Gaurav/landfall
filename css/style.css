@@ -161,6 +161,7 @@ button { cursor: pointer; }
 }
 .status { margin: 0; color: var(--ink-soft); min-height: 1.45em; }
 .status b { color: var(--ink); }
+.status .say { display: block; margin-top: 2px; font-size: 14px; }
 
 .guess-form label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
 .combo { position: relative; display: flex; gap: 6px; }
