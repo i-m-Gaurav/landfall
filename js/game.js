@@ -26,6 +26,8 @@
   function modeKey(s) { return s.cadence + '.' + s.type + '.' + s.region; }
   Game.modeKey = function () { return modeKey(Game.settings); };
   Game.pool = function () { return LF.pools[Game.settings.region]; };
+  // Learning: no mystery place. The player names every place in the region.
+  Game.isLearn = function () { return Game.settings.cadence === 'learn'; };
 
   // Daily: a seeded shuffle of the pool, one place per day, so nobody sees a
   // repeat until the whole pool has had its turn, and everyone gets the same one.
@@ -93,7 +95,7 @@
   function sessionKey(s) { return 'session.' + modeKey(s); }
   function validSession(s, set) {
     if (!s || s.type !== set.type || s.cadence !== set.cadence || s.region !== set.region) return false;
-    if (!LF.byId[s.target] || LF.pools[set.region].indexOf(s.target) < 0) return false;
+    if (s.cadence !== 'learn' && (!LF.byId[s.target] || LF.pools[set.region].indexOf(s.target) < 0)) return false;
     if (s.cadence === 'daily' && s.date !== LF.dateKey()) return false;
     if (!Array.isArray(s.guesses)) return false;
     return s.guesses.every(function (g) { return LF.byId[g.id]; });
@@ -112,7 +114,9 @@
   };
   function fresh() {
     var set = Game.settings, s = { type: set.type, cadence: set.cadence, region: set.region, guesses: [], hints: [], done: null };
-    if (set.cadence === 'daily') {
+    if (set.cadence === 'learn') {
+      s.target = null;
+    } else if (set.cadence === 'daily') {
       s.date = LF.dateKey();
       s.target = Game.dailyTarget(set.type, set.region, s.date);
     } else {
@@ -122,13 +126,20 @@
     return s;
   }
   Game.next = function () {
-    if (Game.settings.cadence !== 'unlimited') return Game.session;
+    if (Game.settings.cadence === 'daily') return Game.session;
     Game.session = fresh();
     derive(); save();
     return Game.session;
   };
   function derive() {
     var s = Game.session;
+    if (s.cadence === 'learn') {
+      Game.far = 1;
+      var inPool = {}, seen = {};
+      LF.pools[s.region].forEach(function (id) { inPool[id] = 1; });
+      s.guesses = s.guesses.filter(function (g) { var ok = inPool[g.id] && !seen[g.id]; seen[g.id] = 1; return ok; });
+      return;
+    }
     Game.far = LF.farthest(s.type, s.target, LF.pools[s.region]);
     // distances are recomputed, so a data update can never leave stale numbers behind
     s.guesses.forEach(function (g) { g.d = LF.distance(s.type, g.id, s.target); });
@@ -145,6 +156,12 @@
     if (s.done) return { error: 'done' };
     if (Game.pool().indexOf(id) < 0) return { error: 'outside' };
     if (Game.hasGuessed(id)) return { error: 'repeat' };
+    if (s.cadence === 'learn') {
+      s.guesses.push({ id: id });
+      if (s.guesses.length >= Game.pool().length) s.done = 'won';
+      save();
+      return { id: id, hit: false, learn: true, complete: !!s.done };
+    }
     var d = LF.distance(s.type, id, s.target), prev = s.guesses[s.guesses.length - 1];
     var bestBefore = s.guesses.reduce(function (m, g) { return Math.min(m, g.d); }, Infinity);
     s.guesses.push({ id: id, d: d });
@@ -156,7 +173,20 @@
   };
   Game.reveal = function () {
     if (Game.session.done) return;
-    finish('revealed'); save();
+    if (Game.session.cadence === 'learn') Game.session.done = 'revealed';
+    else finish('revealed');
+    save();
+  };
+  // Learning: the places not named yet.
+  Game.remaining = function () {
+    return Game.pool().filter(function (id) { return !Game.hasGuessed(id); });
+  };
+  // Learning hint: the first letter of an unnamed place that borders a named one.
+  Game.neighbourLetter = function (id) {
+    var s = Game.session, c = LF.byId[id];
+    if (s.cadence !== 'learn' || s.done || !c || Game.pool().indexOf(id) < 0 || Game.hasGuessed(id)) return null;
+    var touches = (c.neighbors || []).some(function (n) { return Game.hasGuessed(n); });
+    return touches ? LF.label(s.type, id).charAt(0).toUpperCase() : null;
   };
   Game.color = function (d) {
     return LF.heat(LF.closeness(d, Game.far), Game.settings.safe ? 'safe' : 'warm');
@@ -165,6 +195,7 @@
   /* ---------- hints ---------- */
   Game.hintKinds = function () {
     var s = Game.session, kinds = [];
+    if (s.cadence === 'learn') return kinds;
     if (LF.regionParts(s.region).length !== 1) kinds.push('continent');
     if (s.type === 'country') kinds.push('borders');
     kinds.push('letter');
@@ -254,6 +285,10 @@
     var s = Game.session, n = s.guesses.length;
     var region = LF.regionName(s.region);
     var what = s.type === 'capital' ? 'capital' : 'country';
+    if (s.cadence === 'learn') {
+      return 'Landfall learning · ' + region + ' ' + (s.type === 'capital' ? 'capitals' : 'countries') +
+        '\nNamed ' + n + ' of ' + LF.pools[s.region].length;
+    }
     var head = 'Landfall ' + (s.cadence === 'daily' ? s.date : 'practice') + ' · ' + region + ' ' + what;
     var line = s.done === 'won'
       ? 'Found in ' + n + (n === 1 ? ' guess' : ' guesses')

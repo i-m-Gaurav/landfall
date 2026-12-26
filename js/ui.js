@@ -7,6 +7,7 @@
   var options = [], active = -1;
   var lastOutcome = null;
   var clock = null, resetArmed = false, keepOpenUntil = 0;
+  var lastGuessAt = Date.now(), STUCK_MS = 5000;   // learning: hover hints wake up after this long without a guess
 
   function start(carried) {
     LF.load().then(function () {
@@ -53,9 +54,12 @@
     return r === 'world' ? 'the world' : LF.regionName(r);
   }
   function dist(km) { return LF.fmtDist(km, Game.settings.miles); }
+  function cssColor(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function namedColor() { return cssColor('--found') || cssColor('--accent'); }
+  function missedColor() { return LF.heat(0.5, Game.settings.safe ? 'safe' : 'warm'); }
 
   function renderAll() {
-    var set = Game.settings, s = Game.session;
+    var set = Game.settings, s = Game.session, learn = Game.isLearn();
     press('[data-type]', 'type', set.type);
     press('[data-cadence]', 'cadence', set.cadence);
     var parts = LF.regionParts(set.region);
@@ -67,7 +71,10 @@
 
     // eyebrow
     var bits = [];
-    if (set.cadence === 'daily') {
+    if (learn) {
+      bits.push('Learning');
+      bits.push(s.guesses.length + ' of ' + Game.pool().length + ' named');
+    } else if (set.cadence === 'daily') {
       bits.push('Daily');
       bits.push(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
     } else {
@@ -78,7 +85,10 @@
     }
     $('eyebrow').textContent = bits.join(' · ');
 
-    $('headline').textContent = s.done === 'won' ? 'Landfall. You found it.'
+    $('headline').textContent = learn ? (s.done === 'won' ? 'Every one named. Well done.'
+        : s.done ? 'Here are the ones you missed.'
+        : 'Name every ' + noun() + ' in ' + regionName())
+      : s.done === 'won' ? 'Landfall. You found it.'
       : s.done ? 'Here is the answer.'
       : 'Find the mystery ' + noun() + (set.region === 'world' ? '' : ' in ' + regionName());
 
@@ -87,6 +97,9 @@
     $('guess-go').disabled = !!s.done;
     $('guess-form').hidden = !!s.done;
     $('hints').hidden = !!s.done;
+    $('give-up').textContent = learn ? 'Show the ones I missed' : 'Show the answer';
+    document.querySelector('.legend').hidden = learn;
+    document.querySelector('.guesses-head .seg').hidden = learn;
 
     renderStatus();
     renderHints();
@@ -105,6 +118,19 @@
   function renderStatus() {
     var s = Game.session, set = Game.settings, el = $('status');
     if (s.done) { el.textContent = ''; return; }
+    if (Game.isLearn()) {
+      var total = Game.pool().length, left = total - s.guesses.length;
+      if (!s.guesses.length) {
+        el.textContent = 'There are ' + total + ' ' + noun(true) + ' in ' + regionName() + '. Type each one you can name. There is no list to pick from.';
+        return;
+      }
+      var lg = s.guesses[s.guesses.length - 1];
+      var lh = '<b>' + esc(LF.label(s.type, lg.id)) + '</b> is on the map. ' + left + ' to go.';
+      var lsay = s.type === 'country' && LF.say && LF.say[lg.id];
+      if (lsay) lh += '<span class="say">Say it: <b>' + esc(lsay) + '</b>' + speaker(lg.id) + '</span>';
+      el.innerHTML = lh;
+      return;
+    }
     if (!s.guesses.length) {
       el.textContent = 'One of ' + Game.pool().length + ' ' + noun(true) + ' in ' + regionName() + '. ' +
         (set.type === 'capital' ? 'Distance is measured city to city.' : 'Distance is measured edge to edge, so neighbours are 0 away.');
@@ -128,6 +154,11 @@
     $('hint-buttons').innerHTML = Game.hintKinds().map(function (k) {
       return '<button type="button" data-hint="' + k + '"' + (s.hints.indexOf(k) >= 0 ? ' disabled' : '') + '>' + Game.HINT_NAMES[k] + '</button>';
     }).join('');
+    if (Game.isLearn()) {
+      $('hint-list').innerHTML = s.done ? '' : '<li>Can\'t remember one? Wait 5 seconds, then point at a ' + noun() +
+        ' next to one you have named. Its first letter will show on the map.</li>';
+      return;
+    }
     $('hint-list').innerHTML = s.hints.map(function (k) { return '<li>' + esc(Game.hintText(k)) + '</li>'; }).join('');
   }
 
@@ -135,6 +166,7 @@
     var s = Game.session, set = Game.settings, el = $('result');
     stopClock();
     if (!s.done) { el.hidden = true; el.innerHTML = ''; return; }
+    if (Game.isLearn()) { renderLearnResult(el); return; }
     var c = LF.byId[s.target], n = s.guesses.length, m = Game.modeStats();
     var kicker = s.done === 'won' ? 'Found in ' + n + (n === 1 ? ' guess' : ' guesses') : 'Shown after ' + n + (n === 1 ? ' guess' : ' guesses');
     if (s.hints.length) kicker += ' · ' + s.hints.length + (s.hints.length === 1 ? ' hint' : ' hints');
@@ -168,6 +200,19 @@
     if (set.cadence === 'daily') startClock();
   }
   function row(k, v) { return '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; }
+  function renderLearnResult(el) {
+    var s = Game.session, total = Game.pool().length, n = s.guesses.length;
+    var missed = Game.remaining().map(function (id) { return LF.label(s.type, id); }).sort();
+    var html = '<p class="kicker">' + (s.done === 'won' ? 'All ' + total + ' named' : 'Named ' + n + ' of ' + total) + '</p>' +
+      '<h2>' + esc(LF.regionName(s.region)) + '</h2>';
+    if (missed.length) html += '<dl class="facts">' + row('Missed', missed.join(', ')) + '</dl>' +
+      '<p class="line">The ones you missed are named on the map in a second colour. Have a look, then try again.</p>';
+    else html += '<p class="line">You named every ' + noun() + ' in ' + esc(regionName()) + '.</p>';
+    html += '<div class="actions"><button type="button" class="btn" id="next-game">Start again</button>' +
+      '<button type="button" class="btn ghost" id="copy-result">Copy result</button></div>';
+    el.innerHTML = html;
+    el.hidden = false;
+  }
 
   /* ---------- saying a name out loud ---------- */
   var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
@@ -195,6 +240,21 @@
   function renderGuesses() {
     var s = Game.session, set = Game.settings, list = s.guesses.map(function (g, i) { return { id: g.id, d: g.d, n: i + 1 }; });
     var latest = list.length ? list[list.length - 1].id : null;
+    if (Game.isLearn()) {
+      list.reverse();
+      $('guesses-head').hidden = !list.length;
+      $('guess-count').textContent = list.length ? '(' + list.length + ' of ' + Game.pool().length + ')' : '';
+      var col = namedColor();
+      $('guesses').innerHTML = list.map(function (g) {
+        var sub = s.type === 'capital' ? '<small>' + esc(LF.byId[g.id].name) + '</small>' : '';
+        return '<li class="' + (g.id === latest && !s.done ? 'latest' : '') + '">' +
+          '<span class="n">' + g.n + '</span><span class="sw" style="background:' + col + '"></span>' +
+          '<button type="button" class="nm" data-fly="' + g.id + '">' + esc(LF.label(s.type, g.id)) + sub + '</button>' +
+          '<span class="km"></span></li>';
+      }).join('');
+      $('empty').textContent = list.length || s.done ? '' : 'Nothing named yet. Start with any ' + noun() + ' you know.';
+      return;
+    }
     if (set.sort === 'near') list.sort(function (a, b) { return a.d - b.d || a.n - b.n; });
     else list.reverse();
     $('guesses-head').hidden = !list.length;
@@ -214,16 +274,22 @@
 
   function renderGlobe() {
     var s = Game.session, set = Game.settings, fills = {}, names = {}, pool = null;
-    s.guesses.forEach(function (g) { fills[g.id] = Game.color(g.d); names[g.id] = LF.label(s.type, g.id); });
-    if (s.done) names[s.target] = LF.label(s.type, s.target);
+    if (Game.isLearn()) {
+      var named = namedColor(), miss = missedColor();
+      s.guesses.forEach(function (g) { fills[g.id] = named; names[g.id] = LF.label(s.type, g.id); });
+      if (s.done) Game.remaining().forEach(function (id) { fills[id] = miss; names[id] = LF.label(s.type, id); });
+    } else {
+      s.guesses.forEach(function (g) { fills[g.id] = Game.color(g.d); names[g.id] = LF.label(s.type, g.id); });
+      if (s.done) names[s.target] = LF.label(s.type, s.target);
+    }
     if (set.region !== 'world') { pool = {}; Game.pool().forEach(function (id) { pool[id] = true; }); }
-    Globe.set({ type: s.type, pool: pool, region: set.region, fills: fills, found: s.done ? s.target : null, labels: set.labels, names: names });
+    Globe.set({ type: s.type, pool: pool, region: set.region, fills: fills, found: s.done && s.target ? s.target : null, labels: set.labels, names: names });
   }
 
   // Point the globe at the region, or at the answer once the game is over.
   function frame(ms) {
     var s = Game.session, view = LF.regionView(Game.settings.region);
-    if (s.done) Globe.flyTo(LF.point(s.type, s.target), Math.max(view[2], Math.min(Globe.zoomFor(s.target), 5)), ms);
+    if (s.done && s.target) Globe.flyTo(LF.point(s.type, s.target), Math.max(view[2], Math.min(Globe.zoomFor(s.target), 5)), ms);
     else Globe.flyTo([view[0], view[1]], view[2], ms);
   }
 
@@ -235,10 +301,16 @@
     if (out.error === 'outside') { note(esc(LF.label(s.type, id)) + ' is not in ' + esc(regionName()) + '.'); return; }
     if (out.error) return;
     lastOutcome = out;
+    lastGuessAt = Date.now();
+    onHover(null);
     $('guess').value = ''; note('');
     renderAll();
     var c = LF.byId[id];
-    if (out.hit) {
+    if (out.complete) {
+      frame(900);
+      var again = $('next-game');
+      if (again) again.focus({ preventScroll: true });
+    } else if (out.hit) {
       Globe.flyTo(LF.point(s.type, id), Math.min(Globe.zoomFor(id), 5), 900);
       Globe.pulse();
       var btn = $('next-game') || $('copy-result');
@@ -257,6 +329,13 @@
     if (s.done) return;
     if (active >= 0 && options[active]) { choose(options[active].id); return; }
     if (!text) { note('Type a ' + noun() + ' first.'); return; }
+    if (Game.isLearn()) {
+      // no list to pick from here: the whole name (or a known other name) has to be typed
+      var exact = LF.search(s.type, Game.pool(), text, 8);
+      if (exact.length && exact[0].rank < 1) choose(exact[0].id);
+      else explainMiss(text);
+      return;
+    }
     var found = LF.search(s.type, Game.pool(), text, 8);
     if (found.length && (found[0].rank < 1 || found.length === 1)) { submit(found[0].id); return; }
     if (found.length) { note('Pick one from the list.'); showSuggest(found); keepOpenUntil = Date.now() + 400; $('guess').focus({ preventScroll: true }); return; }
@@ -288,7 +367,7 @@
   function onInput() {
     var text = $('guess').value;
     note('');
-    if (!text.trim()) { closeSuggest(); return; }
+    if (!text.trim() || Game.isLearn()) { closeSuggest(); return; }
     showSuggest(LF.search(Game.session.type, Game.pool(), text, 8));
   }
   function showSuggest(list) {
@@ -330,13 +409,21 @@
   function onHover(id, x, y) {
     var s = Game.session, tip = $('tip');
     var show = id && (s.done || Game.hasGuessed(id));
+    // learning: after a while without a guess, an unnamed neighbour of a named place gives up its first letter
+    var letter = !show && id && Date.now() - lastGuessAt >= STUCK_MS ? Game.neighbourLetter(id) : null;
+    if (letter) {
+      if (x == null) return;
+      if (tipFor !== id + '?') { tip.textContent = 'Starts with ' + letter; tipFor = id + '?'; }
+      tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.hidden = false;
+      return;
+    }
     if (!show) { tip.hidden = true; tipFor = null; return; }
     if (x == null) return;
     if (tipFor !== id) {
       var g = s.guesses.filter(function (q) { return q.id === id; })[0];
       var text = LF.label(s.type, id);
       if (s.type === 'capital') text += ', ' + LF.byId[id].name;
-      if (id !== s.target && g) text += ' · ' + dist(g.d);
+      if (id !== s.target && g && s.target) text += ' · ' + dist(g.d);
       tip.textContent = text; tipFor = id;
     }
     tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.hidden = false;
@@ -368,6 +455,7 @@
     for (var k in patch) set[k] = patch[k];
     Game.saveSettings();
     lastOutcome = null;
+    lastGuessAt = Date.now();
     $('guess').value = ''; note(''); closeSuggest();
     Game.open();
     renderAll();
@@ -377,8 +465,11 @@
   /* ---------- progress dialog ---------- */
   function renderStats() {
     var set = Game.settings, m = Game.modeStats(), html = '';
-    var title = (set.cadence === 'daily' ? 'Daily' : 'Unlimited') + ' · ' + (set.type === 'capital' ? 'Capitals' : 'Countries') + ' · ' + LF.regionName(set.region);
-    html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' +
+    var title = (set.cadence === 'learn' ? 'Learning' : set.cadence === 'daily' ? 'Daily' : 'Unlimited') + ' · ' + (set.type === 'capital' ? 'Capitals' : 'Countries') + ' · ' + LF.regionName(set.region);
+    if (set.cadence === 'learn') {
+      var ln = Game.session.guesses.length, lt = Game.pool().length;
+      html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' + tile(ln, 'named') + tile(lt - ln, 'to go') + tile(lt, 'in all') + '</div>';
+    } else html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' +
       tile(m.played, 'played') + tile(m.won, 'found') +
       tile(m.won ? (m.sum / m.won).toFixed(1) : '–', 'average guesses') +
       (set.cadence === 'daily' ? tile(Game.liveStreak(m), 'day streak') : tile(m.best || '–', 'best')) + '</div>';
@@ -458,13 +549,14 @@
     });
     $('give-up').addEventListener('click', function () {
       Game.reveal(); renderAll(); frame(900); Globe.pulse();
+      lastGuessAt = Date.now();
       var nb = $('next-game') || $('go-unlimited'); if (nb) nb.focus({ preventScroll: true });
     });
     $('status').addEventListener('click', onSpeak);
     $('result').addEventListener('click', function (e) {
       onSpeak(e);
       var b = e.target.closest('button'); if (!b) return;
-      if (b.id === 'next-game') { Game.next(); lastOutcome = null; renderAll(); frame(700); $('guess').focus({ preventScroll: true }); }
+      if (b.id === 'next-game') { Game.next(); lastOutcome = null; lastGuessAt = Date.now(); renderAll(); frame(700); $('guess').focus({ preventScroll: true }); }
       if (b.id === 'go-unlimited') switchMode({ cadence: 'unlimited' });
       if (b.id === 'new-daily') switchMode({});
       if (b.id === 'copy-result') {
