@@ -224,14 +224,48 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3.5L11 18.5v-13L6.5 9.5z" fill="currentColor"/>' +
       '<path d="M14.5 8.5a5 5 0 0 1 0 7M17 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
   }
+  // English voices, the likeliest to work first. A browser's default voice can be a
+  // silent one (Linux without a speech engine), so each is tried in turn.
+  function voiceOrder() {
+    var all = synth.getVoices().filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+    function score(v) {
+      var l = v.lang.replace('_', '-').toLowerCase();
+      return (/google/i.test(v.name) ? 0 : 10) + (l === 'en-gb' ? 0 : l === 'en-us' ? 1 : 2);
+    }
+    all.sort(function (x, y) { return score(x) - score(y); });
+    return all.slice(0, 3).concat([null]);       // null: whatever the browser picks itself
+  }
+  var speakTurn = 0, speaking = null;            // the utterance is kept so it is not thrown away mid-word
   function speak(id) {
     var c = LF.byId[id];
     if (!synth || !c) return;
-    var u = new SpeechSynthesisUtterance(SPOKEN[id] || c.name);
-    u.lang = 'en-GB'; u.rate = 0.85;
-    synth.cancel();
-    synth.speak(u);
+    var text = SPOKEN[id] || c.name, order = voiceOrder(), i = 0, turn = ++speakTurn;
+    function attempt() {
+      if (turn !== speakTurn) return;
+      if (i >= order.length) { note('This browser has no working voice to read the name out.'); return; }
+      var v = order[i++], u = new SpeechSynthesisUtterance(text), started = false;
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+      u.rate = 0.85;
+      var timer = setTimeout(function () {       // never started: give up on this voice
+        if (started || turn !== speakTurn) return;
+        u.onerror = null; synth.cancel(); setTimeout(attempt, 150);
+      }, 3500);
+      u.onstart = function () { started = true; clearTimeout(timer); };
+      u.onend = function () { clearTimeout(timer); };
+      u.onerror = function (e) {
+        clearTimeout(timer);
+        if (turn !== speakTurn || e.error === 'interrupted' || e.error === 'canceled') return;
+        setTimeout(attempt, 150);
+      };
+      speaking = u;
+      if (synth.paused) synth.resume();
+      synth.speak(u);
+    }
+    // speaking straight after cancel() is dropped by Chrome, so leave a short gap
+    if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(attempt, 150); }
+    else attempt();
   }
+  if (synth) { synth.getVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', function () { synth.getVoices(); }); }
   function onSpeak(e) {
     var b = e.target.closest('[data-speak]');
     if (b) speak(b.dataset.speak);
