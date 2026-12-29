@@ -20,7 +20,8 @@
     found: null,          // id of the answer once revealed
     labels: false,        // write names beside guessed places
     names: {},            // id -> label text
-    blank: false          // a bare globe: no land or borders, only the filled places
+    blank: false,         // a bare globe: no land or borders, only the filled places
+    noBorders: false      // land and coast, but no lines between countries
   };
 
   G.init = function (el, h) {
@@ -274,6 +275,17 @@
     if (view.blank) {
       // a bare globe: just an outline round each place that is filled
       for (var oid in fills) if (LF.featById[oid]) strokeFeature(oid, colors.ink, 1.1);
+    } else if (view.noBorders) {
+      // coast only, and an outline round each place already picked
+      var coast = shape('coast', function () {
+        var rings = [];
+        LF.landAll.coordinates.forEach(function (poly) { poly.forEach(function (r) { rings.push(r); }); });
+        return linesOf({ coordinates: rings });
+      });
+      ctx.beginPath();
+      for (i = 0; i < coast.length; i++) traceLine(coast[i]);
+      ctx.strokeStyle = colors.border; ctx.lineWidth = Math.min(1.1, 0.45 + zoom * 0.08); ctx.stroke();
+      for (var nid in fills) if (LF.featById[nid]) strokeFeature(nid, colors.ink, 0.9);
     } else {
       var lines = shape('lines', function () { return linesOf(LF.lines); });
       ctx.beginPath();
@@ -473,7 +485,7 @@
       if (count() === 1) { last = Object.values(pts)[0]; moved = 99; }
       if (count() > 0) return;
       canvas.classList.remove('dragging');
-      if (moved < 6) return;       // a plain tap does nothing
+      if (moved < 6) { if (handlers.onPick) handlers.onPick(pick(p[0], p[1])); return; }   // a plain tap picks a place
       if (reduceMotion || performance.now() - lastT > 60) return;
       var token = anim = {}, prev = performance.now();
       (function glide(now) {

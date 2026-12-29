@@ -125,6 +125,7 @@ button { cursor: pointer; }
 }
 .globe-wrap { position: relative; min-height: 0; min-width: 0; overflow: hidden; }
 #globe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#globe.picking { cursor: crosshair; }
 #globe.dragging { cursor: grabbing; }
 #globe:focus-visible { outline-offset: -4px; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-soft); font-weight: 600; pointer-events: none; }

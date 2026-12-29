@@ -31,6 +31,11 @@
   // Route: two countries are given; the player names the countries that link them by land.
   Game.isRoute = function () { return Game.settings.cadence === 'route'; };
 
+  // Click: a country is named and the player clicks where it is, on a map with no borders.
+  Game.isClick = function () { return Game.settings.cadence === 'click'; };
+  // Click keeps its own shuffled deck, apart from the one Unlimited uses.
+  Game.deckType = function () { return Game.isClick() ? 'click.country' : Game.settings.type; };
+
   /* ---------- route: the border graph of a region ---------- */
   var graphs = {};
   function graph(region) {
@@ -165,6 +170,7 @@
   Game.open = function (carried) {
     var set = Game.settings;
     Game.routeFallback = null;
+    if (set.cadence === 'click' && set.type !== 'country') { set.type = 'country'; Game.saveSettings(); }
     if (set.cadence === 'route') {
       set.type = 'country';
       // a region of islands has nothing to cross: play the whole world instead
@@ -191,7 +197,7 @@
       s.date = LF.dateKey();
       s.target = Game.dailyTarget(set.type, set.region, s.date);
     } else {
-      var d = drawFromBag(set.type, set.region);
+      var d = drawFromBag(Game.deckType(), set.region);
       s.target = d.id; s.review = d.review;
     }
     return s;
@@ -313,7 +319,7 @@
   /* ---------- hints ---------- */
   Game.hintKinds = function () {
     var s = Game.session, kinds = [];
-    if (!s.target) return kinds;
+    if (!s.target || s.cadence === 'click') return kinds;   // click: the answer is already named
     if (LF.regionParts(s.region).length !== 1) kinds.push('continent');
     if (s.type === 'country') kinds.push('borders');
     kinds.push('letter');
@@ -412,10 +418,10 @@
       return 'Landfall learning · ' + region + ' ' + (s.type === 'capital' ? 'capitals' : 'countries') +
         '\nNamed ' + n + ' of ' + LF.pools[s.region].length;
     }
-    var head = 'Landfall ' + (s.cadence === 'daily' ? s.date : 'practice') + ' · ' + region + ' ' + what;
+    var head = 'Landfall ' + (s.cadence === 'daily' ? s.date : s.cadence === 'click' ? 'click' : 'practice') + ' · ' + region + ' ' + what;
     var line = s.done === 'won'
-      ? 'Found in ' + n + (n === 1 ? ' guess' : ' guesses')
-      : 'Not found after ' + n + (n === 1 ? ' guess' : ' guesses');
+      ? 'Found in ' + n + (s.cadence === 'click' ? (n === 1 ? ' click' : ' clicks') : (n === 1 ? ' guess' : ' guesses'))
+      : 'Not found after ' + n + (s.cadence === 'click' ? (n === 1 ? ' click' : ' clicks') : (n === 1 ? ' guess' : ' guesses'));
     if (s.hints.length) line += ', ' + s.hints.length + (s.hints.length === 1 ? ' hint' : ' hints');
     var trail = s.guesses.slice(0, 12).map(function (g) {
       return g.id === s.target ? '🎯' : LF.fmtDist(g.d, Game.settings.miles);
