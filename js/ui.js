@@ -73,7 +73,7 @@
     var bits = [];
     if (route) {
       bits.push('Route');
-      bits.push(s.guesses.length + ' of ' + Game.routeLimit() + ' guesses used');
+      bits.push(s.guesses.length + (s.guesses.length === 1 ? ' guess' : ' guesses') + ' · shortest way needs ' + Game.routeNeed());
     } else if (learn) {
       bits.push('Learning');
       bits.push(s.guesses.length + ' of ' + Game.pool().length + ' named');
@@ -128,17 +128,16 @@
     var s = Game.session, set = Game.settings, el = $('status');
     if (s.done) { el.textContent = ''; return; }
     if (Game.isRoute()) {
-      var need = Game.routeNeed(), rl = Game.routeLeft();
+      var need = Game.routeNeed();
       if (!s.guesses.length) {
         el.textContent = 'Name the countries that join them, border to border. The shortest way needs ' + need +
-          (need === 1 ? ' country' : ' countries') + ' in between. You have ' + rl + ' guesses.';
+          (need === 1 ? ' country' : ' countries') + ' in between. Take as many guesses as you need.';
         return;
       }
       var rg = s.guesses[s.guesses.length - 1], kind = Game.routeKind(rg.id);
       var rh = '<b>' + esc(LF.label(s.type, rg.id)) + '</b> ' +
         (kind === 'best' ? 'is on a shortest way across.' : kind === 'near' ? 'is a detour, but not far off.' : 'does not help.') +
-        (Game.routeLinked()[rg.id] ? '' : ' It is grey because it does not touch your chain yet.') +
-        ' ' + rl + (rl === 1 ? ' guess left.' : ' guesses left.');
+        (Game.routeLinked()[rg.id] ? '' : ' It is grey because it does not touch your chain yet.');
       var rsay = LF.say && LF.say[rg.id];
       if (rsay) rh += '<span class="say">Say it: <b>' + esc(rsay) + '</b>' + speaker(rg.id) + '</span>';
       el.innerHTML = rh;
@@ -346,7 +345,7 @@
       var isRoute = Game.isRoute();
       list.reverse();
       $('guesses-head').hidden = !list.length;
-      $('guess-count').textContent = list.length ? '(' + list.length + ' of ' + (isRoute ? Game.routeLimit() : Game.pool().length) + ')' : '';
+      $('guess-count').textContent = list.length ? '(' + list.length + (isRoute ? '' : ' of ' + Game.pool().length) + ')' : '';
       var col = namedColor(), linked = isRoute ? Game.routeLinked() : null;
       $('guesses').innerHTML = list.map(function (g) {
         var sub = s.type === 'capital' ? '<small>' + esc(LF.byId[g.id].name) + '</small>' : '';
@@ -597,7 +596,7 @@
     var title = (set.cadence === 'route' ? 'Route' : set.cadence === 'click' ? 'Click' : set.cadence === 'learn' ? 'Learning' : set.cadence === 'daily' ? 'Daily' : 'Unlimited') + ' · ' + (set.type === 'capital' ? 'Capitals' : 'Countries') + ' · ' + LF.regionName(set.region);
     if (set.cadence === 'route') {
       html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' + tile(Game.session.guesses.length, 'guesses used') +
-        tile(Game.routeLeft(), 'left') + tile(Game.routeNeed(), 'shortest') + '</div>';
+        tile(Game.routeNeed(), 'shortest') + '</div>';
     } else if (set.cadence === 'learn') {
       var ln = Game.session.guesses.length, lt = Game.pool().length;
       html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' + tile(ln, 'named') + tile(lt - ln, 'to go') + tile(lt, 'in all') + '</div>';

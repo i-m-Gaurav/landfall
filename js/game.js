@@ -232,10 +232,8 @@
 
   /* ---------- route play ---------- */
   var routeInfo = null;
-  // the fewest countries that have to be named, and how many guesses are allowed
+  // the fewest countries that have to be named
   Game.routeNeed = function () { return routeInfo.steps - 1; };
-  Game.routeLimit = function () { return Game.routeNeed() + 4; };
-  Game.routeLeft = function () { return Math.max(0, Game.routeLimit() - Game.session.guesses.length); };
   Game.routeShortest = function () { return routeInfo.shortest.slice(); };
   // 'best': on a shortest way across. 'near': a small detour. 'off': no help.
   Game.routeKind = function (id) {
@@ -275,8 +273,8 @@
     if (Game.hasGuessed(id)) return { error: 'repeat' };
     if (s.cadence === 'route') {
       s.guesses.push({ id: id });
+      // no guess limit: the game only ends when the ends are joined or the player asks for the answer
       if (Game.routeMade()) s.done = 'won';
-      else if (s.guesses.length >= Game.routeLimit()) { s.done = 'revealed'; s.out = true; }
       save();
       return { id: id, hit: false, route: true, kind: Game.routeKind(id), complete: !!s.done };
     }
