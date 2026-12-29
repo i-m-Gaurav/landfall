@@ -28,6 +28,65 @@
   Game.pool = function () { return LF.pools[Game.settings.region]; };
   // Learning: no mystery place. The player names every place in the region.
   Game.isLearn = function () { return Game.settings.cadence === 'learn'; };
+  // Route: two countries are given; the player names the countries that link them by land.
+  Game.isRoute = function () { return Game.settings.cadence === 'route'; };
+
+  /* ---------- route: the border graph of a region ---------- */
+  var graphs = {};
+  function graph(region) {
+    if (graphs[region]) return graphs[region];
+    var pool = LF.pools[region], inPool = {}, nb = {};
+    pool.forEach(function (id) { inPool[id] = 1; nb[id] = []; });
+    pool.forEach(function (id) {
+      (LF.byId[id].neighbors || []).forEach(function (n) {
+        if (!inPool[n]) return;
+        if (nb[id].indexOf(n) < 0) nb[id].push(n);
+        if (nb[n].indexOf(id) < 0) nb[n].push(id);
+      });
+    });
+    return (graphs[region] = { nb: nb, pairs: null });
+  }
+  // Steps from one country to every country it can reach; allow limits which may be walked through.
+  function walk(region, from, allow) {
+    var nb = graph(region).nb, d = {}, prev = {}, q = [from];
+    d[from] = 0;
+    for (var i = 0; i < q.length; i++) {
+      var u = q[i], list = nb[u] || [];
+      for (var j = 0; j < list.length; j++) {
+        var v = list[j];
+        if (v in d || (allow && !allow[v])) continue;
+        d[v] = d[u] + 1; prev[v] = u; q.push(v);
+      }
+    }
+    return { d: d, prev: prev };
+  }
+  function between(prev, from, to) {
+    var out = [], at = prev[to];
+    while (at && at !== from) { out.unshift(at); at = prev[at]; }
+    return out;
+  }
+  // Pairs worth playing: far enough apart to need thought, near enough to finish.
+  function routePairs(region) {
+    var g = graph(region);
+    if (g.pairs) return g.pairs;
+    var pool = LF.pools[region], good = [], rest = [];
+    pool.forEach(function (a) {
+      var d = walk(region, a).d;
+      pool.forEach(function (b) {
+        if (!(a < b) || !(d[b] >= 2)) return;
+        if (d[b] >= 3 && d[b] <= 7) good.push([a, b]);
+        else if (d[b] < 3) rest.push([a, b]);
+      });
+    });
+    return (g.pairs = good.length ? good : rest);
+  }
+  function pickRoute(region, avoid) {
+    var pairs = routePairs(region);
+    if (!pairs.length) return null;
+    var p = pairs[LF.randInt(pairs.length)];
+    if (pairs.length > 1 && avoid && p[0] + p[1] === avoid) p = pairs[(pairs.indexOf(p) + 1) % pairs.length];
+    return LF.randInt(2) ? [p[0], p[1]] : [p[1], p[0]];
+  }
 
   // Daily: a seeded shuffle of the pool, one place per day, so nobody sees a
   // repeat until the whole pool has had its turn, and everyone gets the same one.
@@ -95,7 +154,8 @@
   function sessionKey(s) { return 'session.' + modeKey(s); }
   function validSession(s, set) {
     if (!s || s.type !== set.type || s.cadence !== set.cadence || s.region !== set.region) return false;
-    if (s.cadence !== 'learn' && (!LF.byId[s.target] || LF.pools[set.region].indexOf(s.target) < 0)) return false;
+    if (s.cadence === 'route' && (!LF.byId[s.a] || !LF.byId[s.b] || s.a === s.b || LF.pools[set.region].indexOf(s.a) < 0 || LF.pools[set.region].indexOf(s.b) < 0)) return false;
+    if (s.cadence !== 'learn' && s.cadence !== 'route' && (!LF.byId[s.target] || LF.pools[set.region].indexOf(s.target) < 0)) return false;
     if (s.cadence === 'daily' && s.date !== LF.dateKey()) return false;
     if (!Array.isArray(s.guesses)) return false;
     return s.guesses.every(function (g) { return LF.byId[g.id]; });
@@ -104,6 +164,13 @@
   // Open the game for the current settings: resume it if one is in progress.
   Game.open = function (carried) {
     var set = Game.settings;
+    Game.routeFallback = null;
+    if (set.cadence === 'route') {
+      set.type = 'country';
+      // a region of islands has nothing to cross: play the whole world instead
+      if (!routePairs(set.region).length) { Game.routeFallback = LF.regionName(set.region); set.region = LF.useRegion('world') || 'world'; }
+      Game.saveSettings();
+    }
     var s = validSession(carried, set) ? carried : store.get(sessionKey(set), null);
     if (!validSession(s, set)) s = fresh();
     s.hints = s.hints || [];
@@ -116,6 +183,10 @@
     var set = Game.settings, s = { type: set.type, cadence: set.cadence, region: set.region, guesses: [], hints: [], done: null };
     if (set.cadence === 'learn') {
       s.target = null;
+    } else if (set.cadence === 'route') {
+      var old = Game.session && Game.session.cadence === 'route' ? Game.session : null;
+      var r = pickRoute(set.region, old ? [old.a, old.b].sort().join('') : null);
+      s.target = null; s.a = r[0]; s.b = r[1];
     } else if (set.cadence === 'daily') {
       s.date = LF.dateKey();
       s.target = Game.dailyTarget(set.type, set.region, s.date);
@@ -133,6 +204,13 @@
   };
   function derive() {
     var s = Game.session;
+    if (s.cadence === 'route') {
+      Game.far = 1;
+      var fa = walk(s.region, s.a), fb = walk(s.region, s.b);
+      routeInfo = { a: fa.d, b: fb.d, steps: fa.d[s.b], shortest: between(fa.prev, s.a, s.b) };
+      s.guesses = s.guesses.filter(function (g) { return g.id !== s.a && g.id !== s.b; });
+      return;
+    }
     if (s.cadence === 'learn') {
       Game.far = 1;
       var inPool = {}, seen = {};
@@ -145,6 +223,28 @@
     s.guesses.forEach(function (g) { g.d = LF.distance(s.type, g.id, s.target); });
   }
   function save() { store.set(sessionKey(Game.session), Game.session); }
+
+  /* ---------- route play ---------- */
+  var routeInfo = null;
+  // the fewest countries that have to be named, and how many guesses are allowed
+  Game.routeNeed = function () { return routeInfo.steps - 1; };
+  Game.routeLimit = function () { return Game.routeNeed() + 4; };
+  Game.routeLeft = function () { return Math.max(0, Game.routeLimit() - Game.session.guesses.length); };
+  Game.routeShortest = function () { return routeInfo.shortest.slice(); };
+  // 'best': on a shortest way across. 'near': a small detour. 'off': no help.
+  Game.routeKind = function (id) {
+    var da = routeInfo.a[id], db = routeInfo.b[id];
+    if (da == null || db == null) return 'off';
+    return da + db === routeInfo.steps ? 'best' : da + db <= routeInfo.steps + 2 ? 'near' : 'off';
+  };
+  // The way across through the player's own guesses, or null if the ends are not joined yet.
+  Game.routeMade = function () {
+    var s = Game.session, allow = {};
+    s.guesses.forEach(function (g) { allow[g.id] = 1; });
+    allow[s.b] = 1;
+    var w = walk(s.region, s.a, allow);
+    return s.b in w.d ? between(w.prev, s.a, s.b) : null;
+  };
   Game.snapshot = function () { return { settings: Game.settings, session: Game.session }; };
 
   /* ---------- playing ---------- */
@@ -155,7 +255,15 @@
     var s = Game.session;
     if (s.done) return { error: 'done' };
     if (Game.pool().indexOf(id) < 0) return { error: 'outside' };
+    if (s.cadence === 'route' && (id === s.a || id === s.b)) return { error: 'endpoint' };
     if (Game.hasGuessed(id)) return { error: 'repeat' };
+    if (s.cadence === 'route') {
+      s.guesses.push({ id: id });
+      if (Game.routeMade()) s.done = 'won';
+      else if (s.guesses.length >= Game.routeLimit()) { s.done = 'revealed'; s.out = true; }
+      save();
+      return { id: id, hit: false, route: true, kind: Game.routeKind(id), complete: !!s.done };
+    }
     if (s.cadence === 'learn') {
       s.guesses.push({ id: id });
       if (s.guesses.length >= Game.pool().length) s.done = 'won';
@@ -173,7 +281,7 @@
   };
   Game.reveal = function () {
     if (Game.session.done) return;
-    if (Game.session.cadence === 'learn') Game.session.done = 'revealed';
+    if (!Game.session.target) Game.session.done = 'revealed';
     else finish('revealed');
     save();
   };
@@ -195,7 +303,7 @@
   /* ---------- hints ---------- */
   Game.hintKinds = function () {
     var s = Game.session, kinds = [];
-    if (s.cadence === 'learn') return kinds;
+    if (!s.target) return kinds;
     if (LF.regionParts(s.region).length !== 1) kinds.push('continent');
     if (s.type === 'country') kinds.push('borders');
     kinds.push('letter');
@@ -285,6 +393,11 @@
     var s = Game.session, n = s.guesses.length;
     var region = LF.regionName(s.region);
     var what = s.type === 'capital' ? 'capital' : 'country';
+    if (s.cadence === 'route') {
+      var ends = LF.byId[s.a].name + ' → ' + LF.byId[s.b].name;
+      return 'Landfall route · ' + ends + '\n' + (s.done === 'won' ? 'Crossed in ' : 'Not crossed after ') + n + (n === 1 ? ' guess' : ' guesses') +
+        ' (shortest: ' + Game.routeNeed() + ')';
+    }
     if (s.cadence === 'learn') {
       return 'Landfall learning · ' + region + ' ' + (s.type === 'capital' ? 'capitals' : 'countries') +
         '\nNamed ' + n + ' of ' + LF.pools[s.region].length;

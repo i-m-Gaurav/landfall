@@ -59,7 +59,7 @@
   function missedColor() { return LF.heat(0.5, Game.settings.safe ? 'safe' : 'warm'); }
 
   function renderAll() {
-    var set = Game.settings, s = Game.session, learn = Game.isLearn();
+    var set = Game.settings, s = Game.session, learn = Game.isLearn(), route = Game.isRoute();
     press('[data-type]', 'type', set.type);
     press('[data-cadence]', 'cadence', set.cadence);
     var parts = LF.regionParts(set.region);
@@ -71,7 +71,10 @@
 
     // eyebrow
     var bits = [];
-    if (learn) {
+    if (route) {
+      bits.push('Route');
+      bits.push(s.guesses.length + ' of ' + Game.routeLimit() + ' guesses used');
+    } else if (learn) {
       bits.push('Learning');
       bits.push(s.guesses.length + ' of ' + Game.pool().length + ' named');
     } else if (set.cadence === 'daily') {
@@ -85,7 +88,10 @@
     }
     $('eyebrow').textContent = bits.join(' · ');
 
-    $('headline').textContent = learn ? (s.done === 'won' ? 'Every one named. Well done.'
+    $('headline').textContent = route ? (s.done === 'won' ? 'You made it across.'
+        : s.done ? 'Here is a way across.'
+        : 'Travel from ' + LF.byId[s.a].name + ' to ' + LF.byId[s.b].name)
+      : learn ? (s.done === 'won' ? 'Every one named. Well done.'
         : s.done ? 'Here are the ones you missed.'
         : 'Name every ' + noun() + ' in ' + regionName())
       : s.done === 'won' ? 'Landfall. You found it.'
@@ -97,9 +103,9 @@
     $('guess-go').disabled = !!s.done;
     $('guess-form').hidden = !!s.done;
     $('hints').hidden = !!s.done;
-    $('give-up').textContent = learn ? 'Show the ones I missed' : 'Show the answer';
-    document.querySelector('.legend').hidden = learn;
-    document.querySelector('.guesses-head .seg').hidden = learn;
+    $('give-up').textContent = route ? 'Show a way across' : learn ? 'Show the ones I missed' : 'Show the answer';
+    document.querySelector('.legend').hidden = learn || route;
+    document.querySelector('.guesses-head .seg').hidden = learn || route;
 
     renderStatus();
     renderHints();
@@ -118,6 +124,22 @@
   function renderStatus() {
     var s = Game.session, set = Game.settings, el = $('status');
     if (s.done) { el.textContent = ''; return; }
+    if (Game.isRoute()) {
+      var need = Game.routeNeed(), rl = Game.routeLeft();
+      if (!s.guesses.length) {
+        el.textContent = 'Name the countries that join them, border to border. The shortest way needs ' + need +
+          (need === 1 ? ' country' : ' countries') + ' in between. You have ' + rl + ' guesses.';
+        return;
+      }
+      var rg = s.guesses[s.guesses.length - 1], kind = Game.routeKind(rg.id);
+      var rh = '<b>' + esc(LF.label(s.type, rg.id)) + '</b> ' +
+        (kind === 'best' ? 'is on a shortest way across.' : kind === 'near' ? 'is a detour, but not far off.' : 'does not help.') +
+        ' ' + rl + (rl === 1 ? ' guess left.' : ' guesses left.');
+      var rsay = LF.say && LF.say[rg.id];
+      if (rsay) rh += '<span class="say">Say it: <b>' + esc(rsay) + '</b>' + speaker(rg.id) + '</span>';
+      el.innerHTML = rh;
+      return;
+    }
     if (Game.isLearn()) {
       var total = Game.pool().length, left = total - s.guesses.length;
       if (!s.guesses.length) {
@@ -166,6 +188,7 @@
     var s = Game.session, set = Game.settings, el = $('result');
     stopClock();
     if (!s.done) { el.hidden = true; el.innerHTML = ''; return; }
+    if (Game.isRoute()) { renderRouteResult(el); return; }
     if (Game.isLearn()) { renderLearnResult(el); return; }
     var c = LF.byId[s.target], n = s.guesses.length, m = Game.modeStats();
     var kicker = s.done === 'won' ? 'Found in ' + n + (n === 1 ? ' guess' : ' guesses') : 'Shown after ' + n + (n === 1 ? ' guess' : ' guesses');
@@ -200,6 +223,30 @@
     if (set.cadence === 'daily') startClock();
   }
   function row(k, v) { return '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; }
+  var ROUTE_WORD = { best: 'on route', near: 'detour', off: 'no help' };
+  function routeColor(kind) {
+    return LF.heat(kind === 'best' ? 0.85 : kind === 'near' ? 0.45 : 0.06, Game.settings.safe ? 'safe' : 'warm');
+  }
+  function chain(ids) {
+    var s = Game.session;
+    return [s.a].concat(ids, [s.b]).map(function (id) { return LF.byId[id].name; }).join(' → ');
+  }
+  function renderRouteResult(el) {
+    var s = Game.session, n = s.guesses.length, need = Game.routeNeed(), made = Game.routeMade();
+    var kicker = s.done === 'won' ? 'Crossed in ' + n + (n === 1 ? ' guess' : ' guesses') : s.out ? 'Out of guesses' : 'Shown after ' + n + (n === 1 ? ' guess' : ' guesses');
+    var facts = '';
+    if (made) facts += row('Your way', chain(made));
+    if (!made || made.length > need) facts += row('Shortest', chain(Game.routeShortest()));
+    var line = s.done !== 'won' ? 'The way across is drawn on the map. Borders are back so you can see how they join.'
+      : n === need ? 'That is the shortest way there is, with no wasted guesses.'
+      : made.length === need ? 'You found a shortest way. It can be done in ' + need + (need === 1 ? ' guess.' : ' guesses.')
+      : 'The shortest way needs only ' + need + (need === 1 ? ' country' : ' countries') + ' in between.';
+    el.innerHTML = '<p class="kicker">' + esc(kicker) + '</p><h2>' + esc(LF.byId[s.a].name + ' → ' + LF.byId[s.b].name) + '</h2>' +
+      '<dl class="facts">' + facts + '</dl><p class="line">' + esc(line) + '</p>' +
+      '<div class="actions"><button type="button" class="btn" id="next-game">Next route</button>' +
+      '<button type="button" class="btn ghost" id="copy-result">Copy result</button></div>';
+    el.hidden = false;
+  }
   function renderLearnResult(el) {
     var s = Game.session, total = Game.pool().length, n = s.guesses.length;
     var missed = Game.remaining().map(function (id) { return LF.label(s.type, id); }).sort();
@@ -274,19 +321,22 @@
   function renderGuesses() {
     var s = Game.session, set = Game.settings, list = s.guesses.map(function (g, i) { return { id: g.id, d: g.d, n: i + 1 }; });
     var latest = list.length ? list[list.length - 1].id : null;
-    if (Game.isLearn()) {
+    if (Game.isLearn() || Game.isRoute()) {
+      var isRoute = Game.isRoute();
       list.reverse();
       $('guesses-head').hidden = !list.length;
-      $('guess-count').textContent = list.length ? '(' + list.length + ' of ' + Game.pool().length + ')' : '';
+      $('guess-count').textContent = list.length ? '(' + list.length + ' of ' + (isRoute ? Game.routeLimit() : Game.pool().length) + ')' : '';
       var col = namedColor();
       $('guesses').innerHTML = list.map(function (g) {
         var sub = s.type === 'capital' ? '<small>' + esc(LF.byId[g.id].name) + '</small>' : '';
+        var kind = isRoute ? Game.routeKind(g.id) : null;
         return '<li class="' + (g.id === latest && !s.done ? 'latest' : '') + '">' +
-          '<span class="n">' + g.n + '</span><span class="sw" style="background:' + col + '"></span>' +
+          '<span class="n">' + g.n + '</span><span class="sw" style="background:' + (isRoute ? routeColor(kind) : col) + '"></span>' +
           '<button type="button" class="nm" data-fly="' + g.id + '">' + esc(LF.label(s.type, g.id)) + sub + '</button>' +
-          '<span class="km"></span></li>';
+          '<span class="km">' + (isRoute ? ROUTE_WORD[kind] : '') + '</span></li>';
       }).join('');
-      $('empty').textContent = list.length || s.done ? '' : 'Nothing named yet. Start with any ' + noun() + ' you know.';
+      $('empty').textContent = list.length || s.done ? '' : isRoute ? 'No guesses yet. Think about which countries lie between the two.'
+        : 'Nothing named yet. Start with any ' + noun() + ' you know.';
       return;
     }
     if (set.sort === 'near') list.sort(function (a, b) { return a.d - b.d || a.n - b.n; });
@@ -308,7 +358,13 @@
 
   function renderGlobe() {
     var s = Game.session, set = Game.settings, fills = {}, names = {}, pool = null;
-    if (Game.isLearn()) {
+    if (Game.isRoute()) {
+      [s.a, s.b].forEach(function (id) { fills[id] = namedColor(); names[id] = LF.byId[id].name; });
+      s.guesses.forEach(function (g) { fills[g.id] = routeColor(Game.routeKind(g.id)); names[g.id] = LF.byId[g.id].name; });
+      if (s.done) (Game.routeMade() || Game.routeShortest()).forEach(function (id) {
+        if (!fills[id]) { fills[id] = routeColor('best'); names[id] = LF.byId[id].name; }
+      });
+    } else if (Game.isLearn()) {
       var named = namedColor(), miss = missedColor();
       s.guesses.forEach(function (g) { fills[g.id] = named; names[g.id] = LF.label(s.type, g.id); });
       if (s.done) Game.remaining().forEach(function (id) { fills[id] = miss; names[id] = LF.label(s.type, id); });
@@ -317,12 +373,18 @@
       if (s.done) names[s.target] = LF.label(s.type, s.target);
     }
     if (set.region !== 'world') { pool = {}; Game.pool().forEach(function (id) { pool[id] = true; }); }
-    Globe.set({ type: s.type, pool: pool, region: set.region, fills: fills, found: s.done && s.target ? s.target : null, labels: set.labels, names: names });
+    Globe.set({ type: s.type, pool: pool, region: set.region, fills: fills, found: s.done && s.target ? s.target : null, blank: Game.isRoute() && !s.done, labels: set.labels, names: names });
   }
 
   // Point the globe at the region, or at the answer once the game is over.
   function frame(ms) {
     var s = Game.session, view = LF.regionView(Game.settings.region);
+    if (Game.isRoute()) {
+      // both ends in view
+      var pa = LF.byId[s.a].centroid, pb = LF.byId[s.b].centroid, half = Math.min(Math.PI / 2, d3.geoDistance(pa, pb) / 2);
+      Globe.flyTo(d3.geoInterpolate(pa, pb)(0.5), Math.max(1, Math.min(4.5, 0.55 / Math.sin(Math.max(0.05, half)))), ms);
+      return;
+    }
     if (s.done && s.target) Globe.flyTo(LF.point(s.type, s.target), Math.max(view[2], Math.min(Globe.zoomFor(s.target), 5)), ms);
     else Globe.flyTo([view[0], view[1]], view[2], ms);
   }
@@ -331,6 +393,7 @@
   function submit(id) {
     var s = Game.session, out = Game.guess(id);
     closeSuggest();
+    if (out.error === 'endpoint') { note(esc(LF.label(s.type, id)) + ' is one end of the route. Name the countries in between.'); return; }
     if (out.error === 'repeat') { note(esc(LF.label(s.type, id)) + ' is already on your list.'); return; }
     if (out.error === 'outside') { note(esc(LF.label(s.type, id)) + ' is not in ' + esc(regionName()) + '.'); return; }
     if (out.error) return;
@@ -442,7 +505,7 @@
   var tipFor = null;
   function onHover(id, x, y) {
     var s = Game.session, tip = $('tip');
-    var show = id && (s.done || Game.hasGuessed(id));
+    var show = id && (s.done || Game.hasGuessed(id) || id === s.a || id === s.b);
     // learning: after a while without a guess, an unnamed neighbour of a named place gives up its first letter
     var letter = !show && id && Date.now() - lastGuessAt >= STUCK_MS ? Game.neighbourLetter(id) : null;
     if (letter) {
@@ -493,14 +556,18 @@
     $('guess').value = ''; note(''); closeSuggest();
     Game.open();
     renderAll();
+    if (Game.routeFallback) note('There are no land routes inside ' + esc(Game.routeFallback) + ', so this one uses the whole world.');
     frame(700);
   }
 
   /* ---------- progress dialog ---------- */
   function renderStats() {
     var set = Game.settings, m = Game.modeStats(), html = '';
-    var title = (set.cadence === 'learn' ? 'Learning' : set.cadence === 'daily' ? 'Daily' : 'Unlimited') + ' · ' + (set.type === 'capital' ? 'Capitals' : 'Countries') + ' · ' + LF.regionName(set.region);
-    if (set.cadence === 'learn') {
+    var title = (set.cadence === 'route' ? 'Route' : set.cadence === 'learn' ? 'Learning' : set.cadence === 'daily' ? 'Daily' : 'Unlimited') + ' · ' + (set.type === 'capital' ? 'Capitals' : 'Countries') + ' · ' + LF.regionName(set.region);
+    if (set.cadence === 'route') {
+      html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' + tile(Game.session.guesses.length, 'guesses used') +
+        tile(Game.routeLeft(), 'left') + tile(Game.routeNeed(), 'shortest') + '</div>';
+    } else if (set.cadence === 'learn') {
       var ln = Game.session.guesses.length, lt = Game.pool().length;
       html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' + tile(ln, 'named') + tile(lt - ln, 'to go') + tile(lt, 'in all') + '</div>';
     } else html += '<h3>' + esc(title) + '</h3><div class="stat-grid">' +
@@ -562,7 +629,8 @@
 
     document.querySelector('.switches').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.type && b.dataset.type !== Game.settings.type) switchMode({ type: b.dataset.type });
+      // routes are made of countries, so picking Capitals leaves Route
+      if (b.dataset.type && b.dataset.type !== Game.settings.type) switchMode(Game.isRoute() ? { type: b.dataset.type, cadence: 'unlimited' } : { type: b.dataset.type });
       if (b.dataset.cadence && b.dataset.cadence !== Game.settings.cadence) switchMode({ cadence: b.dataset.cadence });
     });
     $('regions').addEventListener('click', function (e) {

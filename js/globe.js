@@ -19,7 +19,8 @@
     fills: {},            // id -> css colour of a guessed place
     found: null,          // id of the answer once revealed
     labels: false,        // write names beside guessed places
-    names: {}             // id -> label text
+    names: {},            // id -> label text
+    blank: false          // hide the borders: only filled places are outlined
   };
 
   G.init = function (el, h) {
@@ -268,16 +269,26 @@
     }
 
     // coast and borders, each line once
-    var lines = shape('lines', function () { return linesOf(LF.lines); });
-    ctx.beginPath();
-    for (i = 0; i < lines.length; i++) traceLine(lines[i]);
-    ctx.strokeStyle = colors.border; ctx.lineWidth = Math.min(1.1, 0.45 + zoom * 0.08); ctx.stroke();
+    if (view.blank) {
+      // an empty map: the coast only, and an outline round each place that is filled
+      var coast = shape('all', function () { return ringsOf(LF.landAll); });
+      ctx.beginPath();
+      for (i = 0; i < coast.length; i++) traceLine(coast[i]);
+      ctx.strokeStyle = colors.border; ctx.lineWidth = Math.min(1.1, 0.45 + zoom * 0.08); ctx.stroke();
+      for (var oid in fills) if (LF.featById[oid]) strokeFeature(oid, colors.ink, 1.1);
+    } else {
+      var lines = shape('lines', function () { return linesOf(LF.lines); });
+      ctx.beginPath();
+      for (i = 0; i < lines.length; i++) traceLine(lines[i]);
+      ctx.strokeStyle = colors.border; ctx.lineWidth = Math.min(1.1, 0.45 + zoom * 0.08); ctx.stroke();
+    }
 
     // small states get a marker so they can be seen
     for (i = 0; i < LF.countries.length; i++) {
       var c = LF.countries[i];
       if (!c.tiny || view.type === 'capital') continue;
       if (pool && !pool[c.id]) continue;
+      if (view.blank && !fills[c.id]) continue;
       if (!visible(c.centroid)) continue;
       var p = proj(c.centroid), isFound = c.id === view.found, fill = fills[c.id];
       var areaPx = Math.sqrt(c.area || 1) / 6371 * s;       // rough on-screen size
