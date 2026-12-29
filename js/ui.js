@@ -134,6 +134,7 @@
       var rg = s.guesses[s.guesses.length - 1], kind = Game.routeKind(rg.id);
       var rh = '<b>' + esc(LF.label(s.type, rg.id)) + '</b> ' +
         (kind === 'best' ? 'is on a shortest way across.' : kind === 'near' ? 'is a detour, but not far off.' : 'does not help.') +
+        (Game.routeLinked()[rg.id] ? '' : ' It is grey because it does not touch your chain yet.') +
         ' ' + rl + (rl === 1 ? ' guess left.' : ' guesses left.');
       var rsay = LF.say && LF.say[rg.id];
       if (rsay) rh += '<span class="say">Say it: <b>' + esc(rsay) + '</b>' + speaker(rg.id) + '</span>';
@@ -226,7 +227,7 @@
   var ROUTE_WORD = { best: 'on route', near: 'detour', off: 'no help' };
   // start, end, and everything filled in between
   function routeColors() {
-    return Game.settings.safe ? { a: '#d55e00', b: '#009e73', mid: '#f7e9a0' } : { a: '#d7252b', b: '#2e9e5b', mid: '#f7e9a0' };
+    return Game.settings.safe ? { a: '#d55e00', b: '#009e73', mid: '#f7e9a0', loose: '#9aa3a8' } : { a: '#d7252b', b: '#2e9e5b', mid: '#f7e9a0', loose: '#9aa3a8' };
   }
   function chain(ids) {
     var s = Game.session;
@@ -327,14 +328,14 @@
       list.reverse();
       $('guesses-head').hidden = !list.length;
       $('guess-count').textContent = list.length ? '(' + list.length + ' of ' + (isRoute ? Game.routeLimit() : Game.pool().length) + ')' : '';
-      var col = namedColor();
+      var col = namedColor(), linked = isRoute ? Game.routeLinked() : null;
       $('guesses').innerHTML = list.map(function (g) {
         var sub = s.type === 'capital' ? '<small>' + esc(LF.byId[g.id].name) + '</small>' : '';
         var kind = isRoute ? Game.routeKind(g.id) : null;
         return '<li class="' + (g.id === latest && !s.done ? 'latest' : '') + '">' +
-          '<span class="n">' + g.n + '</span><span class="sw" style="background:' + (isRoute ? routeColors().mid : col) + '"></span>' +
+          '<span class="n">' + g.n + '</span><span class="sw" style="background:' + (isRoute ? (linked[g.id] ? routeColors().mid : routeColors().loose) : col) + '"></span>' +
           '<button type="button" class="nm" data-fly="' + g.id + '">' + esc(LF.label(s.type, g.id)) + sub + '</button>' +
-          '<span class="km">' + (isRoute ? ROUTE_WORD[kind] : '') + '</span></li>';
+          '<span class="km">' + (isRoute ? ROUTE_WORD[kind] + (linked[g.id] ? '' : ' · not joined') : '') + '</span></li>';
       }).join('');
       $('empty').textContent = list.length || s.done ? '' : isRoute ? 'No guesses yet. Think about which countries lie between the two.'
         : 'Nothing named yet. Start with any ' + noun() + ' you know.';
@@ -360,12 +361,12 @@
   function renderGlobe() {
     var s = Game.session, set = Game.settings, fills = {}, names = {}, pool = null;
     if (Game.isRoute()) {
-      var rc = routeColors();
+      var rc = routeColors(), joined = Game.routeLinked();
       fills[s.a] = rc.a; fills[s.b] = rc.b;
       names[s.a] = LF.byId[s.a].name; names[s.b] = LF.byId[s.b].name;
-      s.guesses.forEach(function (g) { fills[g.id] = rc.mid; names[g.id] = LF.byId[g.id].name; });
+      s.guesses.forEach(function (g) { fills[g.id] = joined[g.id] ? rc.mid : rc.loose; names[g.id] = LF.byId[g.id].name; });
       if (s.done) (Game.routeMade() || Game.routeShortest()).forEach(function (id) {
-        if (!fills[id]) { fills[id] = rc.mid; names[id] = LF.byId[id].name; }
+        if (!joined[id]) { fills[id] = rc.mid; names[id] = LF.byId[id].name; }
       });
     } else if (Game.isLearn()) {
       var named = namedColor(), miss = missedColor();

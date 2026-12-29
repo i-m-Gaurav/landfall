@@ -245,6 +245,16 @@
     var w = walk(s.region, s.a, allow);
     return s.b in w.d ? between(w.prev, s.a, s.b) : null;
   };
+  // The guesses joined to the start or the end, border to border, through other guesses.
+  Game.routeLinked = function () {
+    var s = Game.session, allow = {}, out = {};
+    s.guesses.forEach(function (g) { allow[g.id] = 1; });
+    [s.a, s.b].forEach(function (end) {
+      var d = walk(s.region, end, allow).d;
+      for (var id in d) if (id !== end) out[id] = 1;
+    });
+    return out;
+  };
   Game.snapshot = function () { return { settings: Game.settings, session: Game.session }; };
 
   /* ---------- playing ---------- */
