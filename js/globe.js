@@ -20,7 +20,7 @@
     found: null,          // id of the answer once revealed
     labels: false,        // write names beside guessed places
     names: {},            // id -> label text
-    blank: false          // hide the borders: only filled places are outlined
+    blank: false          // a bare globe: no land or borders, only the filled places
   };
 
   G.init = function (el, h) {
@@ -255,8 +255,10 @@
     // all land in the muted colour, then the region in play on top
     var pool = view.pool, fills = view.fills, i;
     var region = view.region || 'world';
-    fillShape(shape('all', function () { return ringsOf(LF.landAll); }), colors['land-off']);
-    fillShape(shape('r:' + region, function () { return ringsOf(LF.regionLand(region)); }), colors.land);
+    if (!view.blank) {
+      fillShape(shape('all', function () { return ringsOf(LF.landAll); }), colors['land-off']);
+      fillShape(shape('r:' + region, function () { return ringsOf(LF.regionLand(region)); }), colors.land);
+    }
     for (var id in fills) {
       if (id === view.found || !LF.featById[id]) continue;
       ctx.globalAlpha = view.type === 'capital' ? 0.55 : 1;
@@ -270,11 +272,7 @@
 
     // coast and borders, each line once
     if (view.blank) {
-      // an empty map: the coast only, and an outline round each place that is filled
-      var coast = shape('all', function () { return ringsOf(LF.landAll); });
-      ctx.beginPath();
-      for (i = 0; i < coast.length; i++) traceLine(coast[i]);
-      ctx.strokeStyle = colors.border; ctx.lineWidth = Math.min(1.1, 0.45 + zoom * 0.08); ctx.stroke();
+      // a bare globe: just an outline round each place that is filled
       for (var oid in fills) if (LF.featById[oid]) strokeFeature(oid, colors.ink, 1.1);
     } else {
       var lines = shape('lines', function () { return linesOf(LF.lines); });

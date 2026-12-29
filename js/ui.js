@@ -224,8 +224,9 @@
   }
   function row(k, v) { return '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; }
   var ROUTE_WORD = { best: 'on route', near: 'detour', off: 'no help' };
-  function routeColor(kind) {
-    return LF.heat(kind === 'best' ? 0.85 : kind === 'near' ? 0.45 : 0.06, Game.settings.safe ? 'safe' : 'warm');
+  // start, end, and everything filled in between
+  function routeColors() {
+    return Game.settings.safe ? { a: '#d55e00', b: '#009e73', mid: '#f7e9a0' } : { a: '#d7252b', b: '#2e9e5b', mid: '#f7e9a0' };
   }
   function chain(ids) {
     var s = Game.session;
@@ -331,7 +332,7 @@
         var sub = s.type === 'capital' ? '<small>' + esc(LF.byId[g.id].name) + '</small>' : '';
         var kind = isRoute ? Game.routeKind(g.id) : null;
         return '<li class="' + (g.id === latest && !s.done ? 'latest' : '') + '">' +
-          '<span class="n">' + g.n + '</span><span class="sw" style="background:' + (isRoute ? routeColor(kind) : col) + '"></span>' +
+          '<span class="n">' + g.n + '</span><span class="sw" style="background:' + (isRoute ? routeColors().mid : col) + '"></span>' +
           '<button type="button" class="nm" data-fly="' + g.id + '">' + esc(LF.label(s.type, g.id)) + sub + '</button>' +
           '<span class="km">' + (isRoute ? ROUTE_WORD[kind] : '') + '</span></li>';
       }).join('');
@@ -359,10 +360,12 @@
   function renderGlobe() {
     var s = Game.session, set = Game.settings, fills = {}, names = {}, pool = null;
     if (Game.isRoute()) {
-      [s.a, s.b].forEach(function (id) { fills[id] = namedColor(); names[id] = LF.byId[id].name; });
-      s.guesses.forEach(function (g) { fills[g.id] = routeColor(Game.routeKind(g.id)); names[g.id] = LF.byId[g.id].name; });
+      var rc = routeColors();
+      fills[s.a] = rc.a; fills[s.b] = rc.b;
+      names[s.a] = LF.byId[s.a].name; names[s.b] = LF.byId[s.b].name;
+      s.guesses.forEach(function (g) { fills[g.id] = rc.mid; names[g.id] = LF.byId[g.id].name; });
       if (s.done) (Game.routeMade() || Game.routeShortest()).forEach(function (id) {
-        if (!fills[id]) { fills[id] = routeColor('best'); names[id] = LF.byId[id].name; }
+        if (!fills[id]) { fills[id] = rc.mid; names[id] = LF.byId[id].name; }
       });
     } else if (Game.isLearn()) {
       var named = namedColor(), miss = missedColor();
